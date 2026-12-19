@@ -34,10 +34,10 @@ Ekran görüntülerindeki kişiler ve tutarlar örnektir.
 #### Hazır program (önerilen)
 
 1. [KuryeHakedis.zip](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip) dosyasını indirin, sağ tıklayıp **Tümünü ayıkla** ile bir klasöre çıkarın (ör. `Belgeler`). `Program Files` gibi korumalı bir klasör seçmeyin.
-2. Çıkan `KuryeHakedis` klasöründeki `KuryeHakedis.exe` dosyasını açın. Exe, yanındaki `_internal` klasörü olmadan çalışmaz.
+2. Çıkan `KuryeHakedis` klasöründeki `baslat.bat` dosyasına çift tıklayın.
 3. Kayıtlar aynı klasörde oluşan `veri` klasöründe tutulur. Programı taşırken `KuryeHakedis` klasörünün tamamını taşıyın.
 
-Exe dijital imzalı olmadığı için Windows ilk açılışta SmartScreen uyarısı gösterebilir. Devam etmek için **Ek bilgi → Yine de çalıştır** seçin.
+Dosya internetten indirildiği için Windows ilk açılışta SmartScreen uyarısı gösterebilir. Devam etmek için **Ek bilgi → Yine de çalıştır** seçin.
 
 #### Kaynak dosyalarla
 
@@ -93,13 +93,12 @@ python app\main.py
 | `app/sayfalar/` | Sekmeler |
 | `app/diyaloglar/` | Kayıt ekleme ve düzenleme pencereleri |
 | `app/araclar/` | Tablo, biçimlendirme, Excel ve PDF yardımcıları |
-| `KuryeHakedis.spec` | Exe derleme ayarları (PyInstaller) |
+| `paketle.py` | `KuryeHakedis.zip` içindeki program dosyalarını yeniler |
 
-Exe'yi yeniden derlemek için (sonuç `dist\KuryeHakedis` klasöründe oluşur):
+Kodu değiştirdikten sonra hazır paketi yenilemek için:
 
 ```bat
-pip install pyinstaller
-pyinstaller KuryeHakedis.spec
+python paketle.py
 ```
 
 ---
@@ -130,10 +129,10 @@ You need 64-bit Windows 10 or 11. Choose one of the two options below; neither r
 #### Ready-to-run app (recommended)
 
 1. Download [KuryeHakedis.zip](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip), right-click it and choose **Extract All** to a folder such as `Documents`. Avoid protected folders such as `Program Files`.
-2. Open `KuryeHakedis.exe` in the extracted `KuryeHakedis` folder. The exe does not work without the `_internal` folder next to it.
+2. In the extracted `KuryeHakedis` folder, double-click `baslat.bat` (start).
 3. Records are kept in a `veri` folder created in the same place. To move the app, move the whole `KuryeHakedis` folder.
 
-The exe is not digitally signed, so Windows SmartScreen may show a warning the first time. To continue, choose **More info → Run anyway**.
+Because the file was downloaded from the internet, Windows SmartScreen may show a warning the first time. To continue, choose **More info → Run anyway**.
 
 #### From the source files
 
@@ -189,11 +188,10 @@ python app\main.py
 | `app/sayfalar/` | Tabs |
 | `app/diyaloglar/` | Dialogs for adding and editing records |
 | `app/araclar/` | Table, formatting, Excel and PDF helpers |
-| `KuryeHakedis.spec` | Exe build settings (PyInstaller) |
+| `paketle.py` | Refreshes the app files inside `KuryeHakedis.zip` |
 
-To rebuild the exe (the result is created in `dist\KuryeHakedis`):
+To refresh the ready-to-run package after changing the code:
 
 ```bat
-pip install pyinstaller
-pyinstaller KuryeHakedis.spec
+python paketle.py
 ```

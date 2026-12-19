@@ -6,9 +6,7 @@ from pathlib import Path
 
 UYGULAMA_KLASORU = Path(__file__).resolve().parent
 sys.path.insert(0, str(UYGULAMA_KLASORU))
-EXE_MI = getattr(sys, "frozen", False)
-KOK = Path(sys.executable).resolve().parent if EXE_MI else UYGULAMA_KLASORU.parent
-HATA_KAYDI = KOK / "veri" / "hata.log"
+HATA_KAYDI = UYGULAMA_KLASORU.parent / "veri" / "hata.log"
 
 
 def hataYaz(metin):
@@ -83,8 +81,7 @@ def main():
                              f"veri/personel.db açılamadı.\n\n{hataNesnesi}\n\n"
                              "Program klasörü salt okunur bir yerde olabilir (ör. CD, korumalı klasör).")
         return 1
-    if not EXE_MI:
-        stil.ikonDosyasiHazirla(UYGULAMA_KLASORU / "ikon.ico")
+    stil.ikonDosyasiHazirla(UYGULAMA_KLASORU / "ikon.ico")
 
     from anapencere import AnaPencere
     pencere = AnaPencere()

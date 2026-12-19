@@ -12,11 +12,6 @@
 /_guncelleme/
 /guncelleme.zip
 
-# Exe derleme çıktıları (hazır program depoda KuryeHakedis.zip olarak tutulur)
-/KuryeHakedis.exe
-/build/
-/dist/
-
 # Python
 __pycache__/
 *.pyc

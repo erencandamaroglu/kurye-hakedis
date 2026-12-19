@@ -22,7 +22,7 @@ eski günler eski ücretle kalır.<br>
 <b>5. Programa geçerken</b> — Personelin önceden kalan bakiyesi varsa Cari → "Avans / Prim / Kesinti" → tür:
 <i>Devir</i> ile açılış bakiyesi girin.<br><br>
 <b>Taşıma:</b> Program klasörünü olduğu gibi (veri klasörü dahil) başka bilgisayara kopyalayıp
-<b>baslat.bat</b> (veya <b>KuryeHakedis.exe</b>) ile açabilirsiniz; kurulum gerekmez.
+<b>baslat.bat</b> ile açabilirsiniz; kurulum gerekmez.
 """
 
 
@@ -110,21 +110,17 @@ class AyarlarSayfasi(TemelSayfa):
         bilgi(self, "Geri yüklendi", "Yedek geri yüklendi.")
 
     def kisayolOlustur(self):
-        if db.EXE_MI:
-            hedef = ikon = Path(sys.executable)
-            arguman = ""
-        else:
-            hedef = Path(sys.executable).with_name("pythonw.exe")
-            ikon = db.KOK / "app" / "ikon.ico"
-            arguman = f'"{db.KOK / "app" / "main.py"}"'
+        pythonw = Path(sys.executable).with_name("pythonw.exe")
+        anaDosya = db.KOK / "app" / "main.py"
+        ikon = db.KOK / "app" / "ikon.ico"
         # WScript.Shell, Türkçe olmayan Windows'ta "ş" içeren adla kaydedemez: önce düz adla kaydedilir
         komut = (
             "$ErrorActionPreference='Stop';"
             "$m=[Environment]::GetFolderPath('Desktop');"
             "$g=Join-Path $m 'KuryeHakedis.lnk';"
             "$k=(New-Object -ComObject WScript.Shell).CreateShortcut($g);"
-            f"$k.TargetPath='{hedef}';"
-            f"$k.Arguments='{arguman}';"
+            f"$k.TargetPath='{pythonw}';"
+            f"$k.Arguments='\"{anaDosya}\"';"
             f"$k.WorkingDirectory='{db.KOK}';"
             + (f"$k.IconLocation='{ikon}';" if ikon.exists() else "")
             + "$k.Save();"

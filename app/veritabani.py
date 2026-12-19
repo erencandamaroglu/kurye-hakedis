@@ -5,13 +5,10 @@ klasör başka bilgisayara kopyalanınca veriler de birlikte gider.
 """
 import datetime as dt
 import sqlite3
-import sys
 from contextlib import contextmanager
 from pathlib import Path
 
-EXE_MI = getattr(sys, "frozen", False)
-# exe'de __file__ geçici klasörü gösterir; veriler exe'nin yanında durmalı
-KOK = Path(sys.executable).resolve().parent if EXE_MI else Path(__file__).resolve().parent.parent
+KOK = Path(__file__).resolve().parent.parent
 VERI_KLASORU = KOK / "veri"
 YEDEK_KLASORU = VERI_KLASORU / "yedek"
 DB_YOLU = VERI_KLASORU / "personel.db"
