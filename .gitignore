@@ -12,7 +12,8 @@
 /_guncelleme/
 /guncelleme.zip
 
-# Exe derleme ara dosyaları (KuryeHakedis.exe depoda tutulur)
+# Exe derleme çıktıları (hazır program depoda KuryeHakedis.zip olarak tutulur)
+/KuryeHakedis.exe
 /build/
 /dist/
 

@@ -1,5 +1,6 @@
-# Tek dosyalık exe:  pip install pyinstaller -r requirements.txt
-#                    pyinstaller --distpath . KuryeHakedis.spec
+# Derleme:  pip install pyinstaller -r requirements.txt
+#           pyinstaller KuryeHakedis.spec   ->  dist/KuryeHakedis klasörü
+# Tek dosyalık (onefile) derlemeyi Windows Defender yanlışlıkla zararlı saydığı için klasör tipi kullanılır.
 from PyInstaller.utils.win32.versioninfo import (FixedFileInfo, StringFileInfo, StringStruct, StringTable,
                                                  VarFileInfo, VarStruct, VSVersionInfo)
 
@@ -22,5 +23,6 @@ surum = VSVersionInfo(
     ],
 )
 
-exe = EXE(pyz, a.scripts, a.binaries, a.datas, name="KuryeHakedis", icon="app/ikon.ico",
+exe = EXE(pyz, a.scripts, exclude_binaries=True, name="KuryeHakedis", icon="app/ikon.ico",
           version=surum, console=False, upx=False)
+coll = COLLECT(exe, a.binaries, a.datas, name="KuryeHakedis", upx=False)

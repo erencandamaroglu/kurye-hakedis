@@ -10,7 +10,7 @@
 
 Kuryelerin saatlik ve kilometre başı ücretlerini, günlük çalışmasını ve yapılan ödemeleri tutan; her personel için ayrı cari (bakiye) hesabı çıkaran Windows masaüstü programı. Veriler kendi bilgisayarınızda kalır, kullanırken internet gerekmez.
 
-**[⬇ KuryeHakedis.exe dosyasını indir](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe)** (28 MB, kurulum gerekmez)
+**[⬇ KuryeHakedis.zip dosyasını indir](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip)** (kurulum gerekmez)
 
 ### Özellikler
 
@@ -31,10 +31,11 @@ Ekran görüntülerindeki kişiler ve tutarlar örnektir.
 
 64 bit Windows 10 veya 11 gerekir. İki yoldan birini seçin; ikisinde de Python kurmanız gerekmez.
 
-#### Yalnızca exe (önerilen)
+#### Hazır program (önerilen)
 
-1. [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) dosyasını indirin ve kendine ait bir klasöre koyun (ör. `Belgeler\KuryeHakedis`). `Program Files` gibi korumalı bir klasör seçmeyin.
-2. Çift tıklayıp açın. Kayıtlar exe'nin yanında oluşan `veri` klasöründe tutulur; exe'yi taşırken bu klasörü de taşıyın.
+1. [KuryeHakedis.zip](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip) dosyasını indirin, sağ tıklayıp **Tümünü ayıkla** ile bir klasöre çıkarın (ör. `Belgeler`). `Program Files` gibi korumalı bir klasör seçmeyin.
+2. Çıkan `KuryeHakedis` klasöründeki `KuryeHakedis.exe` dosyasını açın. Exe, yanındaki `_internal` klasörü olmadan çalışmaz.
+3. Kayıtlar aynı klasörde oluşan `veri` klasöründe tutulur. Programı taşırken `KuryeHakedis` klasörünün tamamını taşıyın.
 
 Exe dijital imzalı olmadığı için Windows ilk açılışta SmartScreen uyarısı gösterebilir. Devam etmek için **Ek bilgi → Yine de çalıştır** seçin.
 
@@ -62,7 +63,7 @@ Masaüstü kısayolu için: **Ayarlar → Masaüstüne kısayol oluştur**.
 
 ### Güncelleme
 
-**Exe kullanıyorsanız:** Programı kapatın ve yeni `KuryeHakedis.exe` dosyasını eskisinin üzerine kopyalayın. `veri` klasörüne dokunmayın.
+**Hazır programı kullanıyorsanız:** Programı kapatın, yeni ZIP'i aynı yere çıkarın ve dosyaların üzerine yazılmasını onaylayın. ZIP'te `veri` klasörü yoktur, kayıtlarınız korunur.
 
 **Kaynak dosyaları kullanıyorsanız:**
 
@@ -94,11 +95,11 @@ python app\main.py
 | `app/araclar/` | Tablo, biçimlendirme, Excel ve PDF yardımcıları |
 | `KuryeHakedis.spec` | Exe derleme ayarları (PyInstaller) |
 
-Exe'yi yeniden derlemek için:
+Exe'yi yeniden derlemek için (sonuç `dist\KuryeHakedis` klasöründe oluşur):
 
 ```bat
 pip install pyinstaller
-pyinstaller --distpath . KuryeHakedis.spec
+pyinstaller KuryeHakedis.spec
 ```
 
 ---
@@ -107,7 +108,7 @@ pyinstaller --distpath . KuryeHakedis.spec
 
 Kurye Hakediş ("courier earnings") is a Windows desktop app that tracks couriers' hourly and per-kilometre rates, daily work and payments, and keeps a running balance for each person. Your data stays on your own computer, and you can use the app offline.
 
-**[⬇ Download KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe)** (28 MB, no installation)
+**[⬇ Download KuryeHakedis.zip](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip)** (no installation)
 
 The interface is in Turkish and amounts are in Turkish lira (₺). Turkish labels are given below next to their English meaning.
 
@@ -126,10 +127,11 @@ The people and amounts in the screenshots are sample data.
 
 You need 64-bit Windows 10 or 11. Choose one of the two options below; neither requires installing Python.
 
-#### Exe only (recommended)
+#### Ready-to-run app (recommended)
 
-1. Download [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) and put it in a folder of its own, such as `Documents\KuryeHakedis`. Avoid protected folders such as `Program Files`.
-2. Double-click to open it. Records are kept in a `veri` folder created next to the exe, so move that folder along with the exe.
+1. Download [KuryeHakedis.zip](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip), right-click it and choose **Extract All** to a folder such as `Documents`. Avoid protected folders such as `Program Files`.
+2. Open `KuryeHakedis.exe` in the extracted `KuryeHakedis` folder. The exe does not work without the `_internal` folder next to it.
+3. Records are kept in a `veri` folder created in the same place. To move the app, move the whole `KuryeHakedis` folder.
 
 The exe is not digitally signed, so Windows SmartScreen may show a warning the first time. To continue, choose **More info → Run anyway**.
 
@@ -157,7 +159,7 @@ To add a desktop shortcut, go to **Ayarlar** (Settings) **→ Masaüstüne kısa
 
 ### Updating
 
-**If you use the exe:** Close the app and copy the new `KuryeHakedis.exe` over the old one. Leave the `veri` folder as it is.
+**If you use the ready-to-run app:** Close it, extract the new ZIP to the same place and confirm overwriting the files. The ZIP has no `veri` folder, so your records are kept.
 
 **If you use the source files:**
 
@@ -189,9 +191,9 @@ python app\main.py
 | `app/araclar/` | Table, formatting, Excel and PDF helpers |
 | `KuryeHakedis.spec` | Exe build settings (PyInstaller) |
 
-To rebuild the exe:
+To rebuild the exe (the result is created in `dist\KuryeHakedis`):
 
 ```bat
 pip install pyinstaller
-pyinstaller --distpath . KuryeHakedis.spec
+pyinstaller KuryeHakedis.spec
 ```

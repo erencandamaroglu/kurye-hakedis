@@ -8,10 +8,11 @@ masaüstü programı.
 
 DOSYALAR
 --------
-  KuryeHakedis.exe  Programın tek dosyalık hali. Kurulum gerekmez, çift
-                tıklayıp açın. Kayıtlar yanındaki veri klasöründe durur.
+  KuryeHakedis.zip  Programın hazır hali, kurulum gerekmez. Bir klasöre
+                çıkarıp içindeki KuryeHakedis.exe dosyasını açın. Kayıtlar
+                exe'nin yanındaki veri klasöründe durur.
 
-  Exe yerine kaynak dosyalarla çalıştırmak için:
+  Hazır program yerine kaynak dosyalarla çalıştırmak için:
   kurulum.bat   İlk kurulum. İnternetten Python'u ve gerekli paketleri
                 bu klasörün içine (python\) indirir. Bilgisayara bir şey
                 kurmaz. Sadece bir kez çalıştırılır.
