@@ -19,6 +19,7 @@ Kuryelerin saatlik ve kilometre başı ücretlerini, günlük çalışmasını v
 - **Cari hesap:** Ödeme, avans, prim, kesinti ve devir hareketleri ile yürüyen bakiye.
 - **Çıktı:** Cari ekstresi yazdırılır, PDF veya Excel olarak kaydedilir. Özet ve kayıt listeleri Excel'e aktarılır.
 - **Otomatik yedek:** Her gün ilk açılışta yedek alınır, son 90 otomatik yedek saklanır. Yedekten geri yükleme programın içindedir.
+- **Program içinden güncelleme:** **Güncelle** düğmesi GitHub'da yeni sürüm olup olmadığına bakar ve onayınızla kurar.
 - **Taşınabilir:** Program ve veriler aynı klasörde durur. Klasörü başka bilgisayara kopyalamak yeterlidir.
 
 | Özet | Cari |
@@ -63,9 +64,11 @@ Masaüstü kısayolu için: **Ayarlar → Masaüstüne kısayol oluştur**.
 
 ### Güncelleme
 
-**Hazır programı kullanıyorsanız:** Programı kapatın, yeni ZIP'i aynı yere çıkarın ve dosyaların üzerine yazılmasını onaylayın. ZIP'te `veri` klasörü yoktur, kayıtlarınız korunur.
+Programın sağ üstündeki **Güncelle** düğmesine basın. Yeni sürüm varsa onayınızla verileri yedekler, program dosyalarını yeniler ve programı yeniden açar. Kayıtlarınız korunur. Program GitHub'a yalnızca bu düğmeye basınca bağlanır ve kayıtlarınızı göndermez.
 
-**Kaynak dosyaları kullanıyorsanız:**
+Düğmenin olmadığı eski bir sürümdeyseniz programı kapatın, yeni ZIP'i aynı yere çıkarın ve dosyaların üzerine yazılmasını onaylayın.
+
+**Kaynak dosyalarla kurduysanız** Python paketlerini de yenilemek için:
 
 1. Programı kapatın.
 2. Bu sayfadan ZIP'i yeniden indirin, adını `guncelleme.zip` yapıp program klasörüne koyun.
@@ -93,9 +96,10 @@ python app\main.py
 | `app/sayfalar/` | Sekmeler |
 | `app/diyaloglar/` | Kayıt ekleme ve düzenleme pencereleri |
 | `app/araclar/` | Tablo, biçimlendirme, Excel ve PDF yardımcıları |
-| `paketle.py` | `KuryeHakedis.zip` içindeki program dosyalarını yeniler |
+| `app/surum.py` | Sürüm numarası ve yenilikler |
+| `paketle.py` | `KuryeHakedis.zip` ve `guncelleme/` içeriğini yeniler |
 
-Kodu değiştirdikten sonra hazır paketi yenilemek için:
+Yeni sürüm yayınlamak için `app/surum.py` içindeki `SURUM` değerini artırın, aşağıdaki komutu çalıştırın ve değişiklikleri `main` dalına gönderin:
 
 ```bat
 python paketle.py
@@ -118,6 +122,7 @@ The interface is in Turkish and amounts are in Turkish lira (₺). Turkish label
 - **Accounts:** Payments, advances, bonuses, deductions and opening balances, with a running balance.
 - **Output:** Print account statements or save them as PDF or Excel. Summaries and record lists export to Excel.
 - **Automatic backups:** A backup is made the first time the app opens each day, and the last 90 automatic backups are kept. You can restore one from inside the app.
+- **In-app updates:** The **Güncelle** (Update) button checks GitHub for a new version and installs it once you confirm.
 - **Portable:** The app and its data live in the same folder. Copy the folder to move to another computer.
 
 The people and amounts in the screenshots are sample data.
@@ -158,9 +163,11 @@ To add a desktop shortcut, go to **Ayarlar** (Settings) **→ Masaüstüne kısa
 
 ### Updating
 
-**If you use the ready-to-run app:** Close it, extract the new ZIP to the same place and confirm overwriting the files. The ZIP has no `veri` folder, so your records are kept.
+Click **Güncelle** (Update) at the top right of the app. If there is a new version, it asks you first, then backs up your data, replaces the app files and reopens the app. Your records are kept. The app only contacts GitHub when you click this button, and it does not send your records.
 
-**If you use the source files:**
+If your version is too old to have the button, close the app, extract the new ZIP to the same place and confirm overwriting the files.
+
+**If you set it up from the source files** and also want to update the Python packages:
 
 1. Close the app.
 2. Download the ZIP from this page again, rename it to `guncelleme.zip` and put it in the app folder.
@@ -188,9 +195,10 @@ python app\main.py
 | `app/sayfalar/` | Tabs |
 | `app/diyaloglar/` | Dialogs for adding and editing records |
 | `app/araclar/` | Table, formatting, Excel and PDF helpers |
-| `paketle.py` | Refreshes the app files inside `KuryeHakedis.zip` |
+| `app/surum.py` | Version number and release notes |
+| `paketle.py` | Refreshes `KuryeHakedis.zip` and the `guncelleme/` folder |
 
-To refresh the ready-to-run package after changing the code:
+To publish a new version, increase `SURUM` in `app/surum.py`, run the command below and push the changes to `main`:
 
 ```bat
 python paketle.py

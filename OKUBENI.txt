@@ -50,6 +50,12 @@ Bakiye + ise personele ödenecek tutar, - ise fazla ödeme / avanstır.
 Cari ekstresi yazdırılabilir, PDF veya Excel olarak kaydedilebilir.
 
 
+GÜNCELLEME
+----------
+Sağ üstteki "Güncelle" düğmesi GitHub'da yeni sürüm olup olmadığına bakar.
+Varsa onayınızla verileri yedekler, programı yeniler ve yeniden açar.
+
+
 YEDEKLER
 --------
 Program her gün ilk açılışta veri\yedek klasörüne otomatik yedek alır

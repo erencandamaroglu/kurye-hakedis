@@ -21,6 +21,7 @@ toplu ödeme, avans, prim veya kesinti için Cari sekmesindeki butonları kullan
 eski günler eski ücretle kalır.<br>
 <b>5. Programa geçerken</b> — Personelin önceden kalan bakiyesi varsa Cari → "Avans / Prim / Kesinti" → tür:
 <i>Devir</i> ile açılış bakiyesi girin.<br><br>
+<b>Güncelleme:</b> Sağ üstteki <b>Güncelle</b> düğmesi GitHub'da yeni sürüm olup olmadığına bakar.<br>
 <b>Taşıma:</b> Program klasörünü olduğu gibi (veri klasörü dahil) başka bilgisayara kopyalayıp
 <b>baslat.bat</b> ile açabilirsiniz; kurulum gerekmez.
 """

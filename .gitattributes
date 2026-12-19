@@ -4,3 +4,5 @@ OKUBENI.txt -text
 *.ico binary
 *.png binary
 *.zip binary
+*.py text eol=lf
+*.json text eol=lf
