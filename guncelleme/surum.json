@@ -1,6 +1,14 @@
 {
-  "surum": "1.1.0",
+  "surum": "1.2.0.2",
   "paket": 1,
-  "yenilikler": "Program içinden güncelleme eklendi (sağ üstteki Güncelle düğmesi).",
-  "sha256": "0a699db1b0b0a55fa50993a7074230b731a0db6e8246a2fc530dd69a761777cf"
+  "yenilikler": "• Ayarlar sekmesine sürüm geçmişi eklendi. Excel çıktıları artık ek bileşen gerektirmiyor.",
+  "gecmis": [
+    {
+      "surum": "1.2.0.0",
+      "tarih": "2026-12-20",
+      "baslik": "Sürüm geçmişi ve saf Python Excel",
+      "detay": "Ayarlar sekmesine sürüm geçmişi eklendi. Excel çıktıları artık ek bileşen gerektirmiyor."
+    }
+  ],
+  "sha256": "6dc73583320239c7aa45714e24faddda1c45c655d067317dd147966623a86087"
 }

@@ -36,7 +36,7 @@ if exist "%GECICI%" rmdir /s /q "%GECICI%"
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Expand-Archive -LiteralPath '%KOK%guncelleme.zip' -DestinationPath '%GECICI%' -Force"
 if errorlevel 1 goto :hata
 set "YENIAPP="
-for /d /r "%GECICI%" %%K in (app) do if exist "%%K\main.py" set "YENIAPP=%%K"
+for /d /r "%GECICI%" %%K in (app) do if not defined YENIAPP if exist "%%K\main.py" set "YENIAPP=%%K"
 if not defined YENIAPP goto :zipGecersiz
 robocopy "%YENIAPP%" "%KOK%app" /E /NFL /NDL /NJH /NJS /NP >nul
 if errorlevel 8 goto :hata

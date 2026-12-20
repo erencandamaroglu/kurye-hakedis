@@ -1,0 +1,30 @@
+# Kişisel veriler: veritabanı, yedekler, hata kaydı — asla yüklenmez
+/veri/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+
+# kurulum.bat / guncelle.bat tarafından oluşturulanlar
+/python/
+/_indirilen/
+/_guncelleme/
+/guncelleme.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Programdan alınan çıktılar
+*.xlsx
+*.pdf
+
+# Editör / sistem
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini

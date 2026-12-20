@@ -6,9 +6,11 @@ from pathlib import Path
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QFileDialog, QFormLayout, QGroupBox, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout
 
+import surum
 import veritabani as db
 from araclar.aktarim import dosyaAc
 from araclar.mesaj import bilgi, hata, sor
+from diyaloglar.surum_gecmisi import SurumGecmisi
 from sayfalar.temel import TemelSayfa
 
 KULLANIM = """
@@ -61,6 +63,13 @@ class AyarlarSayfasi(TemelSayfa):
         kisayolDuzeni.addStretch()
         kisayolDuzeni.addWidget(self.buton("Masaüstüne kısayol oluştur", self.kisayolOlustur))
         self.duzen.addWidget(kisayolKutusu)
+
+        surumKutusu = QGroupBox("Sürüm")
+        surumDuzeni = QHBoxLayout(surumKutusu)
+        surumDuzeni.addWidget(QLabel(f"Yüklü sürüm: <b>{surum.SURUM}</b>"))
+        surumDuzeni.addStretch()
+        surumDuzeni.addWidget(self.buton("Sürüm geçmişi", lambda: SurumGecmisi(self).exec()))
+        self.duzen.addWidget(surumKutusu)
 
         kullanimKutusu = QGroupBox("Nasıl kullanılır?")
         kullanimDuzeni = QVBoxLayout(kullanimKutusu)

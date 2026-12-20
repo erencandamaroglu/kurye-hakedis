@@ -36,7 +36,10 @@ Ekran görüntülerindeki kişiler ve tutarlar örnektir.
 
 1. [KuryeHakedis.zip](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip) dosyasını indirin, sağ tıklayıp **Tümünü ayıkla** ile bir klasöre çıkarın (ör. `Belgeler`). `Program Files` gibi korumalı bir klasör seçmeyin.
 2. Çıkan `KuryeHakedis` klasöründeki `baslat.bat` dosyasına çift tıklayın.
-3. Kayıtlar aynı klasörde oluşan `veri` klasöründe tutulur. Programı taşırken `KuryeHakedis` klasörünün tamamını taşıyın.
+3. Sağ üstteki **Güncelle** düğmesine basıp son sürüme geçin; ZIP'in içindeki program her sürümde yenilenmez.
+4. Kayıtlar aynı klasörde oluşan `veri` klasöründe tutulur. Programı taşırken `KuryeHakedis` klasörünün tamamını taşıyın.
+
+**Exe ile açmak isterseniz:** [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) dosyasını indirip aynı klasöre, `baslat.bat` dosyasının yanına koyun. Exe yalnızca programı açar, tek başına çalışmaz. İmzasız olduğu için Windows Defender indirmeyi engelleyebilir; o durumda `baslat.bat` kullanın, aynı işi yapar.
 
 Dosya internetten indirildiği için Windows ilk açılışta SmartScreen uyarısı gösterebilir. Devam etmek için **Ek bilgi → Yine de çalıştır** seçin.
 
@@ -80,7 +83,7 @@ Tüm kayıtlar program klasöründeki `veri/personel.db` dosyasında (SQLite), y
 
 ### Geliştiriciler için
 
-Python 3.10 veya üstü, PyQt6, openpyxl ve SQLite kullanılır. Windows'ta kaynak koddan çalıştırmak için:
+Python 3.10 veya üstü gerekir. Arayüz için PyQt6 kullanılır, geri kalan her şey Python'un standart kütüphanesiyle yazılmıştır. Windows'ta kaynak koddan çalıştırmak için:
 
 ```bat
 git clone https://github.com/erencandamaroglu/kurye-hakedis.git
@@ -96,13 +99,18 @@ python app\main.py
 | `app/sayfalar/` | Sekmeler |
 | `app/diyaloglar/` | Kayıt ekleme ve düzenleme pencereleri |
 | `app/araclar/` | Tablo, biçimlendirme, Excel ve PDF yardımcıları |
-| `app/surum.py` | Sürüm numarası ve yenilikler |
-| `paketle.py` | `KuryeHakedis.zip` ve `guncelleme/` içeriğini yeniler |
+| `exe/` | `KuryeHakedis.exe` kaynak kodu ve derleme betiği |
+| `testler/` | Testler |
+| `versiyon/` | Sürüm aracı ve sürüm kayıtları ([nasıl çalışır](versiyon/OKU-NASIL-CALISIR.md)) |
+| `hafiza/` | Geliştirici notları |
+| `paketle.py` | **Güncelle** düğmesinin indirdiği `guncelleme/` dosyalarını yeniler |
 
-Yeni sürüm yayınlamak için `app/surum.py` içindeki `SURUM` değerini artırın, aşağıdaki komutu çalıştırın ve değişiklikleri `main` dalına gönderin:
+Testleri çalıştırmak, değişikliği yeni sürüm olarak kaydetmek ve yayınlamak için:
 
 ```bat
-python paketle.py
+python -m unittest discover -s testler -t .
+python versiyon\versiyon.py kaydet "Başlık" "Ne yapıldı" app\sayfalar\cari.py --detay "Kullanıcıya açıklama"
+python versiyon\versiyon.py gonder
 ```
 
 ---
@@ -135,7 +143,10 @@ You need 64-bit Windows 10 or 11. Choose one of the two options below; neither r
 
 1. Download [KuryeHakedis.zip](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip), right-click it and choose **Extract All** to a folder such as `Documents`. Avoid protected folders such as `Program Files`.
 2. In the extracted `KuryeHakedis` folder, double-click `baslat.bat` (start).
-3. Records are kept in a `veri` folder created in the same place. To move the app, move the whole `KuryeHakedis` folder.
+3. Click **Güncelle** (Update) at the top right to get the latest version. The app inside the ZIP is not refreshed for every release.
+4. Records are kept in a `veri` folder created in the same place. To move the app, move the whole `KuryeHakedis` folder.
+
+**If you prefer an exe:** Download [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) and put it in the same folder, next to `baslat.bat`. The exe only opens the app and does not work on its own. It is not signed, so Windows Defender may block the download; in that case use `baslat.bat`, which does the same thing.
 
 Because the file was downloaded from the internet, Windows SmartScreen may show a warning the first time. To continue, choose **More info → Run anyway**.
 
@@ -179,7 +190,7 @@ All records are stored in `veri/personel.db` (SQLite) inside the app folder, wit
 
 ### For developers
 
-Built with Python 3.10+, PyQt6, openpyxl and SQLite. To run from source on Windows:
+Requires Python 3.10+. The interface uses PyQt6; everything else is written with the Python standard library. To run from source on Windows:
 
 ```bat
 git clone https://github.com/erencandamaroglu/kurye-hakedis.git
@@ -195,11 +206,16 @@ python app\main.py
 | `app/sayfalar/` | Tabs |
 | `app/diyaloglar/` | Dialogs for adding and editing records |
 | `app/araclar/` | Table, formatting, Excel and PDF helpers |
-| `app/surum.py` | Version number and release notes |
-| `paketle.py` | Refreshes `KuryeHakedis.zip` and the `guncelleme/` folder |
+| `exe/` | Source and build script for `KuryeHakedis.exe` |
+| `testler/` | Tests |
+| `versiyon/` | Version tool and version records ([guide, in Turkish](versiyon/OKU-NASIL-CALISIR.md)) |
+| `hafiza/` | Developer notes, in Turkish |
+| `paketle.py` | Refreshes the `guncelleme/` files that the update button downloads |
 
-To publish a new version, increase `SURUM` in `app/surum.py`, run the command below and push the changes to `main`:
+To run the tests, record a change as a new version and publish it:
 
 ```bat
-python paketle.py
+python -m unittest discover -s testler -t .
+python versiyon\versiyon.py kaydet "Title" "What changed" app\sayfalar\cari.py --detay "Note for users"
+python versiyon\versiyon.py gonder
 ```

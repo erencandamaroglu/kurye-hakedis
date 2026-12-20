@@ -35,17 +35,17 @@ def _indir(dosyaAdi):
     return veri
 
 
-def _sayilar(surumMetni):
-    return tuple(int(parca) for parca in surumMetni.split("."))
-
-
 def denetle():
     """Yeni sürüm varsa bilgisini, yoksa None döner."""
     veri = _indir("surum.json")
     try:
         bilgi = json.loads(veri)
-        yeniMi = _sayilar(bilgi["surum"]) > _sayilar(surum.SURUM)
-        bilgi["sha256"], bilgi["paket"], bilgi["yenilikler"]  # eksik alan varsa burada anlaşılsın
+        benimki = surum.parcala(surum.SURUM)
+        yeniMi = surum.parcala(bilgi["surum"]) > benimki
+        bilgi["sha256"], bilgi["paket"]  # eksik alan varsa burada anlaşılsın
+        # Atlanan sürümlerin yenilikleri de görünsün
+        bilgi["yenilikler"] = surum.gecmisMetni(
+            [kayit for kayit in bilgi["gecmis"] if surum.parcala(kayit["surum"]) > benimki]) or "Ufak düzeltmeler."
     except (ValueError, KeyError, TypeError, AttributeError) as hataNesnesi:
         raise GuncellemeHatasi("GitHub'daki sürüm bilgisi okunamadı.") from hataNesnesi
     return bilgi if yeniMi else None

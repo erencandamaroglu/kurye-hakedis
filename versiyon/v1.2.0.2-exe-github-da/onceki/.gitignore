@@ -1,0 +1,37 @@
+# Kişisel veriler: veritabanı, yedekler, hata kaydı — asla yüklenmez
+/veri/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+
+# kurulum.bat / guncelle.bat tarafından oluşturulanlar
+/python/
+/_indirilen/
+/_guncelleme/
+/guncelleme.zip
+
+# İmzasız exe yayınlanmaz, Defender engelliyor (python exe/olustur.py ile üretilir)
+/KuryeHakedis.exe
+
+# Versiyon aracı: ayna sürüm klasörlerinden yeniden kurulur, güvenlik yedekleri yereldir
+/versiyon/.ayna/
+/versiyon/.geri-yedek/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Programdan alınan çıktılar
+*.xlsx
+*.pdf
+
+# Editör / sistem
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini

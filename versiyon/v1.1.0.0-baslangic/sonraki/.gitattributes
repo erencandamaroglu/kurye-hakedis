@@ -1,0 +1,8 @@
+# .bat dosyaları CRLF satır sonu ister; GitHub ZIP'inde de olduğu gibi kalsın
+*.bat -text
+OKUBENI.txt -text
+*.ico binary
+*.png binary
+*.zip binary
+*.py text eol=lf
+*.json text eol=lf

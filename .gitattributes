@@ -4,5 +4,11 @@ OKUBENI.txt -text
 *.ico binary
 *.png binary
 *.zip binary
+*.exe binary
 *.py text eol=lf
 *.json text eol=lf
+*.md text eol=lf
+# Sürüm kayıtları GitHub'ın "Download ZIP" paketine girmesin
+/versiyon/v* export-ignore
+# Defender imzasız exe'yi engellerse ZIP'in tamamı engellenmesin
+/KuryeHakedis.exe export-ignore

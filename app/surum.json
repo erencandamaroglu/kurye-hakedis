@@ -1,0 +1,11 @@
+{
+  "surum": "1.2.0.2",
+  "gecmis": [
+    {
+      "surum": "1.2.0.0",
+      "tarih": "2026-12-20",
+      "baslik": "Sürüm geçmişi ve saf Python Excel",
+      "detay": "Ayarlar sekmesine sürüm geçmişi eklendi. Excel çıktıları artık ek bileşen gerektirmiyor."
+    }
+  ]
+}

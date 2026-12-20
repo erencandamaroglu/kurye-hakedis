@@ -1,0 +1,89 @@
+"""GitHub'dan güncelleme: yeni sürümü denetler, indirir ve app klasörünü yeniler. veri klasörüne dokunmaz."""
+import hashlib
+import io
+import json
+import os
+import shutil
+import zipfile
+from http.client import HTTPException
+from urllib.request import Request, urlopen
+
+import surum
+from veritabani import KOK
+
+SAYFA = "https://github.com/erencandamaroglu/kurye-hakedis"
+ADRES = "https://raw.githubusercontent.com/erencandamaroglu/kurye-hakedis/main/guncelleme/"
+APP = KOK / "app"
+GECICI = KOK / "_guncelleme"
+AZAMI_BOYUT = 20 * 1024 * 1024
+
+
+class GuncellemeHatasi(Exception):
+    """Kullanıcıya gösterilecek hata."""
+
+
+def _indir(dosyaAdi):
+    istek = Request(ADRES + dosyaAdi, headers={"User-Agent": "KuryeHakedis", "Cache-Control": "no-cache"})
+    try:
+        with urlopen(istek, timeout=20) as yanit:
+            veri = yanit.read(AZAMI_BOYUT + 1)
+    except (OSError, HTTPException) as hataNesnesi:
+        raise GuncellemeHatasi("GitHub'a ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.\n\n"
+                               f"Ayrıntı: {hataNesnesi}") from hataNesnesi
+    if len(veri) > AZAMI_BOYUT:
+        raise GuncellemeHatasi("Güncelleme dosyası beklenenden büyük, indirilmedi.")
+    return veri
+
+
+def _sayilar(surumMetni):
+    return tuple(int(parca) for parca in surumMetni.split("."))
+
+
+def denetle():
+    """Yeni sürüm varsa bilgisini, yoksa None döner."""
+    veri = _indir("surum.json")
+    try:
+        bilgi = json.loads(veri)
+        yeniMi = _sayilar(bilgi["surum"]) > _sayilar(surum.SURUM)
+        bilgi["sha256"], bilgi["paket"], bilgi["yenilikler"]  # eksik alan varsa burada anlaşılsın
+    except (ValueError, KeyError, TypeError, AttributeError) as hataNesnesi:
+        raise GuncellemeHatasi("GitHub'daki sürüm bilgisi okunamadı.") from hataNesnesi
+    return bilgi if yeniMi else None
+
+
+def hazirla(bilgi):
+    """Yeni program dosyalarını indirir, doğrular ve geçici klasöre açar. Çalışan programa dokunmaz."""
+    veri = _indir("app.zip")
+    if hashlib.sha256(veri).hexdigest() != bilgi["sha256"]:
+        raise GuncellemeHatasi("İndirilen dosya doğrulanamadı. Birkaç dakika sonra tekrar deneyin.")
+    shutil.rmtree(GECICI, ignore_errors=True)
+    try:
+        with zipfile.ZipFile(io.BytesIO(veri)) as paket:
+            adlar = paket.namelist()
+            if "app/main.py" not in adlar or any(
+                    not ad.startswith("app/") or ".." in ad.split("/") or "\\" in ad or ":" in ad for ad in adlar):
+                raise GuncellemeHatasi("Güncelleme dosyasının içeriği beklenenden farklı.")
+            for ad in adlar:
+                if ad.endswith(".py"):
+                    compile(paket.read(ad), ad, "exec")
+            paket.extractall(GECICI)
+    except (zipfile.BadZipFile, SyntaxError, ValueError) as hataNesnesi:
+        raise GuncellemeHatasi("Güncelleme dosyası bozuk, program değiştirilmedi.") from hataNesnesi
+    except OSError as hataNesnesi:
+        raise GuncellemeHatasi(f"Güncelleme program klasörüne yazılamadı.\n\n{hataNesnesi}") from hataNesnesi
+
+
+def uygula():
+    """Hazırlanan app klasörünü eskisinin yerine koyar; olmazsa eskisini geri getirir."""
+    eski = GECICI / "eski"
+    try:
+        os.replace(APP, eski)
+        try:
+            os.replace(GECICI / "app", APP)
+        except OSError:
+            os.replace(eski, APP)
+            raise
+    except OSError as hataNesnesi:
+        raise GuncellemeHatasi("Program dosyaları değiştirilemedi; eski sürüm duruyor. Program klasörü başka bir "
+                               f"pencerede açıksa kapatıp tekrar deneyin.\n\n{hataNesnesi}") from hataNesnesi
+    shutil.rmtree(GECICI, ignore_errors=True)

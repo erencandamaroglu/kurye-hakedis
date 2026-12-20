@@ -1,0 +1,70 @@
+{
+  "id": "v1.2.0.1",
+  "klasor": "v1.2.0.1-kuryehakedis-exe-acicisi",
+  "baslik": "KuryeHakedis.exe açıcısı",
+  "kullaniciGorunur": false,
+  "detay": "",
+  "tarih": "2026-12-20 13:27:00",
+  "durum": "kaydedildi",
+  "gonderildi": false,
+  "aciklama": "exe/: baslat.bat yerine geçen küçük açıcının kaynağı ve derleme betiği. Exe GitHub'a gönderilmez.",
+  "oncekiVersiyon": "v1.2.0.0",
+  "dosyalar": [
+    {
+      "dosya": "exe/baslatici.cs",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/exe/baslatici.cs",
+      "boyut": 1265,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "exe/olustur.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/exe/olustur.py",
+      "boyut": 1192,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": ".gitignore",
+      "islem": "update",
+      "onceki": "onceki/.gitignore",
+      "sonraki": "sonraki/.gitignore",
+      "boyut": 632,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "CLAUDE.md",
+      "islem": "update",
+      "onceki": "onceki/CLAUDE.md",
+      "sonraki": "sonraki/CLAUDE.md",
+      "boyut": 9475,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/00-INDEX.md",
+      "islem": "update",
+      "onceki": "onceki/hafiza/00-INDEX.md",
+      "sonraki": "sonraki/hafiza/00-INDEX.md",
+      "boyut": 1504,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/01-proje-genel-bakis.md",
+      "islem": "update",
+      "onceki": "onceki/hafiza/01-proje-genel-bakis.md",
+      "sonraki": "sonraki/hafiza/01-proje-genel-bakis.md",
+      "boyut": 2323,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/05-versiyonlama-ve-dagitim.md",
+      "islem": "update",
+      "onceki": "onceki/hafiza/05-versiyonlama-ve-dagitim.md",
+      "sonraki": "sonraki/hafiza/05-versiyonlama-ve-dagitim.md",
+      "boyut": 3299,
+      "icerikSaklandi": true
+    }
+  ]
+}

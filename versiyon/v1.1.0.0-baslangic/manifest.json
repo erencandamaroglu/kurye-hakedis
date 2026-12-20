@@ -1,0 +1,350 @@
+{
+  "id": "v1.1.0.0",
+  "klasor": "v1.1.0.0-baslangic",
+  "baslik": "Başlangıç",
+  "kullaniciGorunur": false,
+  "detay": "",
+  "tarih": "2026-12-20 12:37:41",
+  "durum": "kaydedildi",
+  "gonderildi": false,
+  "aciklama": "Versiyon sistemi kurulmadan önceki son hâl (GitHub dc99a5b).",
+  "oncekiVersiyon": null,
+  "dosyalar": [
+    {
+      "dosya": "versiyon/versiyon.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/versiyon/versiyon.py",
+      "boyut": 14861,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "versiyon/OKU-NASIL-CALISIR.md",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/versiyon/OKU-NASIL-CALISIR.md",
+      "boyut": 2823,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": ".gitattributes",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/.gitattributes",
+      "boyut": 187,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": ".gitignore",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/.gitignore",
+      "boyut": 390,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "OKUBENI.txt",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/OKUBENI.txt",
+      "boyut": 2636,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "README.md",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/README.md",
+      "boyut": 10808,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/anapencere.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/anapencere.py",
+      "boyut": 6367,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/araclar/__init__.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/araclar/__init__.py",
+      "boyut": 1,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/araclar/aktarim.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/araclar/aktarim.py",
+      "boyut": 3853,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/araclar/bicim.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/araclar/bicim.py",
+      "boyut": 2319,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/araclar/bilesen.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/araclar/bilesen.py",
+      "boyut": 5247,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/araclar/guncelleme.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/araclar/guncelleme.py",
+      "boyut": 3723,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/araclar/mesaj.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/araclar/mesaj.py",
+      "boyut": 1677,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/araclar/tablo.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/araclar/tablo.py",
+      "boyut": 10211,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/bakim.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/bakim.py",
+      "boyut": 639,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/diyaloglar/__init__.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/diyaloglar/__init__.py",
+      "boyut": 1,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/diyaloglar/gun.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/diyaloglar/gun.py",
+      "boyut": 5087,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/diyaloglar/hareket.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/diyaloglar/hareket.py",
+      "boyut": 4424,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/diyaloglar/personel.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/diyaloglar/personel.py",
+      "boyut": 3068,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/diyaloglar/tarife.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/diyaloglar/tarife.py",
+      "boyut": 3066,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/diyaloglar/temel.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/diyaloglar/temel.py",
+      "boyut": 1943,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/ikon.ico",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": null,
+      "boyut": 16958,
+      "icerikSaklandi": false
+    },
+    {
+      "dosya": "app/main.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/main.py",
+      "boyut": 3054,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/sayfalar/__init__.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/sayfalar/__init__.py",
+      "boyut": 1,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/sayfalar/ayarlar.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/sayfalar/ayarlar.py",
+      "boyut": 6855,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/sayfalar/cari.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/sayfalar/cari.py",
+      "boyut": 13905,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/sayfalar/gunluk.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/sayfalar/gunluk.py",
+      "boyut": 14533,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/sayfalar/kayitlar.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/sayfalar/kayitlar.py",
+      "boyut": 5046,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/sayfalar/ozet.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/sayfalar/ozet.py",
+      "boyut": 5841,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/sayfalar/personel.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/sayfalar/personel.py",
+      "boyut": 8568,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/sayfalar/temel.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/sayfalar/temel.py",
+      "boyut": 1391,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/stil.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/stil.py",
+      "boyut": 4669,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/surum.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/surum.py",
+      "boyut": 352,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/veritabani.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/veritabani.py",
+      "boyut": 12943,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "baslat.bat",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/baslat.bat",
+      "boyut": 235,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "docs/cari.png",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": null,
+      "boyut": 81313,
+      "icerikSaklandi": false
+    },
+    {
+      "dosya": "docs/gunluk-giris.png",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": null,
+      "boyut": 44057,
+      "icerikSaklandi": false
+    },
+    {
+      "dosya": "docs/ozet.png",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": null,
+      "boyut": 47205,
+      "icerikSaklandi": false
+    },
+    {
+      "dosya": "guncelle.bat",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/guncelle.bat",
+      "boyut": 2395,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "kurulum.bat",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/kurulum.bat",
+      "boyut": 3209,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "paketle.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/paketle.py",
+      "boyut": 1885,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "requirements.txt",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/requirements.txt",
+      "boyut": 31,
+      "icerikSaklandi": true
+    }
+  ]
+}

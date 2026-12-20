@@ -1,0 +1,50 @@
+{
+  "tabanVersiyon": "1.0.0.0",
+  "sonVersiyon": "v1.2.0.2",
+  "versiyonlar": [
+    {
+      "id": "v1.1.0.0",
+      "klasor": "v1.1.0.0-baslangic",
+      "baslik": "Başlangıç",
+      "kullaniciGorunur": false,
+      "detay": "",
+      "tarih": "2026-12-20 12:37:41",
+      "durum": "kaydedildi",
+      "gonderildi": true,
+      "dosyaSayisi": 42
+    },
+    {
+      "id": "v1.2.0.0",
+      "klasor": "v1.2.0.0-surum-gecmisi-ve-saf-python-excel",
+      "baslik": "Sürüm geçmişi ve saf Python Excel",
+      "kullaniciGorunur": true,
+      "detay": "Ayarlar sekmesine sürüm geçmişi eklendi. Excel çıktıları artık ek bileşen gerektirmiyor.",
+      "tarih": "2026-12-20 12:43:45",
+      "durum": "kaydedildi",
+      "gonderildi": true,
+      "dosyaSayisi": 26
+    },
+    {
+      "id": "v1.2.0.1",
+      "klasor": "v1.2.0.1-kuryehakedis-exe-acicisi",
+      "baslik": "KuryeHakedis.exe açıcısı",
+      "kullaniciGorunur": false,
+      "detay": "",
+      "tarih": "2026-12-20 13:27:00",
+      "durum": "kaydedildi",
+      "gonderildi": true,
+      "dosyaSayisi": 7
+    },
+    {
+      "id": "v1.2.0.2",
+      "klasor": "v1.2.0.2-exe-github-da",
+      "baslik": "Exe GitHub'da",
+      "kullaniciGorunur": false,
+      "detay": "",
+      "tarih": "2026-12-20 13:28:04",
+      "durum": "kaydedildi",
+      "gonderildi": true,
+      "dosyaSayisi": 8
+    }
+  ]
+}

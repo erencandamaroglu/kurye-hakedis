@@ -1,0 +1,51 @@
+# 05 - Versiyonlama ve Dağıtım
+
+## Sürüm aracı (`versiyon/versiyon.py`)
+
+Tam doküman: `versiyon/OKU-NASIL-CALISIR.md`. Saf Python.
+
+`kaydet`, `geri` ve `geri-tek` aynı anda `app/surum.json`'u yeniler; program sürümünü oradan okur. Bu dosyayı elle değiştirme.
+
+## Yayınlama
+
+```bash
+python versiyon/versiyon.py kaydet "Başlık" "Özet" <dosyalar> --detay "Kullanıcıya açıklama"
+python versiyon/versiyon.py gonder --kuru
+python versiyon/versiyon.py gonder
+```
+`gonder`: `paketle.py` → `git add` → kişisel veri denetimi → commit → etiket → push.
+
+| Dosya | Kim kullanır | Ne zaman yenilenir |
+|---|---|---|
+| `guncelleme/surum.json` + `app.zip` | Programdaki Güncelle düğmesi | Her `gonder`'de |
+| `KuryeHakedis.zip` | İlk kez indirenler | Yalnızca `python paketle.py --tam` ile |
+
+`KuryeHakedis.zip` içinde 1.1.0 sürümü durur; indiren kişi Güncelle düğmesiyle son sürüme geçer. Her sürümde yenilenmez: yeniden üretilen zip'i Defender engelleyebiliyor ve git geçmişi her seferinde 30 MB büyüyor.
+
+## Güncelle düğmesi (`araclar/guncelleme.py`)
+
+`surum.json` → sürüm büyükse sor → `app.zip` indir → SHA-256, içerik ve sözdizimi denetimi → veriyi yedekle → `app/` klasörünü değiştir → yeniden aç. Hata olursa eski `app/` geri konur.
+
+- Yalnızca `app/` yenilenir. `python/` içindeki paketler değişirse `surum.py` → `PAKET` artırılır; kullanıcı ZIP'in tamamını indirmeye yönlendirilir. O zaman `KuryeHakedis.zip` içindeki `python/` elle yenilenir ve `paketle.py --tam` çalıştırılır.
+- `.git` olan klasörde (geliştirici) düğme kurmaz, `git pull` der.
+- `guncelleme/surum.json` alan adlarını değiştirme: eski sürümler `surum`, `paket`, `yenilikler`, `sha256` alanlarını okuyor.
+- GitHub dosyaları birkaç dakika önbellekte tutabilir.
+
+## GitHub "Download ZIP"
+
+`versiyon/v*` klasörleri `.gitattributes` → `export-ignore` ile dışarıda kalır. Kaldırılırsa eski `guncelle.bat` dosyaları sürüm kayıtlarındaki `app/` klasörünü program sanar.
+
+## Windows Defender (önemli)
+
+İmzasız exe yayınlama. Aralık 2026'da denenenler:
+
+| Deneme | Sonuç |
+|---|---|
+| PyInstaller tek dosya | `Ulthar.A!ml` |
+| PyInstaller klasör, ZIP içinde | `Ulthar.A!ml` |
+| 21 KB'lık açıcı exe | `Wacatac.H!ml` |
+| python.org'un imzalı Python'u + `baslat.bat`, ZIP içinde (1.1.0, yayında) | temiz |
+| Aynı paketin yeni kodla yeniden üretilmiş ZIP'i | `Wacatac.H!ml`; açılmış klasörü temiz |
+| Yalnızca program dosyaları (`app.zip`) | temiz |
+
+`MpCmdRun` taraması yetmez; tarayıcı indirmesi ayrıca bulut denetiminden geçer. Yeni paket biçimini yayından önce tarayıcıyla indirip dene. Exe için gereken: kod imzalama sertifikası veya Microsoft'a yanlış alarm bildirimi.

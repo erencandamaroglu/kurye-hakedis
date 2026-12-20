@@ -12,6 +12,10 @@
 /_guncelleme/
 /guncelleme.zip
 
+# Versiyon aracı: ayna sürüm klasörlerinden yeniden kurulur, güvenlik yedekleri yereldir
+/versiyon/.ayna/
+/versiyon/.geri-yedek/
+
 # Python
 __pycache__/
 *.pyc

@@ -1,0 +1,78 @@
+{
+  "id": "v1.2.0.2",
+  "klasor": "v1.2.0.2-exe-github-da",
+  "baslik": "Exe GitHub'da",
+  "kullaniciGorunur": false,
+  "detay": "",
+  "tarih": "2026-12-20 13:28:04",
+  "durum": "kaydedildi",
+  "gonderildi": false,
+  "aciklama": "KuryeHakedis.exe ayrı dosya olarak depoya eklendi; README ve notlar güncellendi. Exe ikili dosya olduğu için içeriği sürüm kaydında tutulmaz.",
+  "oncekiVersiyon": "v1.2.0.1",
+  "dosyalar": [
+    {
+      "dosya": ".gitignore",
+      "islem": "update",
+      "onceki": "onceki/.gitignore",
+      "sonraki": "sonraki/.gitignore",
+      "boyut": 525,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": ".gitattributes",
+      "islem": "update",
+      "onceki": "onceki/.gitattributes",
+      "sonraki": "sonraki/.gitattributes",
+      "boyut": 409,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "README.md",
+      "islem": "update",
+      "onceki": "onceki/README.md",
+      "sonraki": "sonraki/README.md",
+      "boyut": 12547,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "CLAUDE.md",
+      "islem": "update",
+      "onceki": "onceki/CLAUDE.md",
+      "sonraki": "sonraki/CLAUDE.md",
+      "boyut": 9506,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/00-INDEX.md",
+      "islem": "update",
+      "onceki": "onceki/hafiza/00-INDEX.md",
+      "sonraki": "sonraki/hafiza/00-INDEX.md",
+      "boyut": 1494,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/01-proje-genel-bakis.md",
+      "islem": "update",
+      "onceki": "onceki/hafiza/01-proje-genel-bakis.md",
+      "sonraki": "sonraki/hafiza/01-proje-genel-bakis.md",
+      "boyut": 2323,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/05-versiyonlama-ve-dagitim.md",
+      "islem": "update",
+      "onceki": "onceki/hafiza/05-versiyonlama-ve-dagitim.md",
+      "sonraki": "sonraki/hafiza/05-versiyonlama-ve-dagitim.md",
+      "boyut": 3506,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "exe/olustur.py",
+      "islem": "update",
+      "onceki": "onceki/exe/olustur.py",
+      "sonraki": "sonraki/exe/olustur.py",
+      "boyut": 1168,
+      "icerikSaklandi": true
+    }
+  ]
+}

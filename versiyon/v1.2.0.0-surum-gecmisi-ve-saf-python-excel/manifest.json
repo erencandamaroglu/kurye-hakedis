@@ -1,0 +1,222 @@
+{
+  "id": "v1.2.0.0",
+  "klasor": "v1.2.0.0-surum-gecmisi-ve-saf-python-excel",
+  "baslik": "Sürüm geçmişi ve saf Python Excel",
+  "kullaniciGorunur": true,
+  "detay": "Ayarlar sekmesine sürüm geçmişi eklendi. Excel çıktıları artık ek bileşen gerektirmiyor.",
+  "tarih": "2026-12-20 12:43:45",
+  "durum": "kaydedildi",
+  "gonderildi": false,
+  "aciklama": "Versiyon sistemi, proje hafızası, CLAUDE.md ve testler eklendi. openpyxl kaldırıldı; Excel dosyaları araclar/xlsx.py ile standart kütüphaneyle yazılıyor. KuryeHakedis.zip her sürümde yeniden üretilmiyor.",
+  "oncekiVersiyon": "v1.1.0.0",
+  "dosyalar": [
+    {
+      "dosya": "CLAUDE.md",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/CLAUDE.md",
+      "boyut": 9351,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/araclar/xlsx.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/araclar/xlsx.py",
+      "boyut": 5454,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/diyaloglar/surum_gecmisi.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/app/diyaloglar/surum_gecmisi.py",
+      "boyut": 1012,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/00-INDEX.md",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/hafiza/00-INDEX.md",
+      "boyut": 1440,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/01-proje-genel-bakis.md",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/hafiza/01-proje-genel-bakis.md",
+      "boyut": 2184,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/02-veritabani.md",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/hafiza/02-veritabani.md",
+      "boyut": 2098,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/03-arayuz.md",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/hafiza/03-arayuz.md",
+      "boyut": 2167,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/04-is-akislari.md",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/hafiza/04-is-akislari.md",
+      "boyut": 1596,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/05-versiyonlama-ve-dagitim.md",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/hafiza/05-versiyonlama-ve-dagitim.md",
+      "boyut": 2802,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/06-kodlama-standartlari.md",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/hafiza/06-kodlama-standartlari.md",
+      "boyut": 1307,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "testler/__init__.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/testler/__init__.py",
+      "boyut": 1126,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "testler/test_arayuz.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/testler/test_arayuz.py",
+      "boyut": 4389,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "testler/test_guncelleme.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/testler/test_guncelleme.py",
+      "boyut": 3909,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "testler/test_veritabani.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/testler/test_veritabani.py",
+      "boyut": 2705,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "testler/test_versiyon.py",
+      "islem": "insert",
+      "onceki": null,
+      "sonraki": "sonraki/testler/test_versiyon.py",
+      "boyut": 5311,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "versiyon/versiyon.py",
+      "islem": "update",
+      "onceki": "onceki/versiyon/versiyon.py",
+      "sonraki": "sonraki/versiyon/versiyon.py",
+      "boyut": 14963,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": ".gitattributes",
+      "islem": "update",
+      "onceki": "onceki/.gitattributes",
+      "sonraki": "sonraki/.gitattributes",
+      "boyut": 297,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": ".gitignore",
+      "islem": "update",
+      "onceki": "onceki/.gitignore",
+      "sonraki": "sonraki/.gitignore",
+      "boyut": 525,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "README.md",
+      "islem": "update",
+      "onceki": "onceki/README.md",
+      "sonraki": "sonraki/README.md",
+      "boyut": 11681,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/araclar/aktarim.py",
+      "islem": "update",
+      "onceki": "onceki/app/araclar/aktarim.py",
+      "sonraki": "sonraki/app/araclar/aktarim.py",
+      "boyut": 2809,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/araclar/guncelleme.py",
+      "islem": "update",
+      "onceki": "onceki/app/araclar/guncelleme.py",
+      "sonraki": "sonraki/app/araclar/guncelleme.py",
+      "boyut": 3870,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/sayfalar/ayarlar.py",
+      "islem": "update",
+      "onceki": "onceki/app/sayfalar/ayarlar.py",
+      "sonraki": "sonraki/app/sayfalar/ayarlar.py",
+      "boyut": 7262,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "app/surum.py",
+      "islem": "update",
+      "onceki": "onceki/app/surum.py",
+      "sonraki": "sonraki/app/surum.py",
+      "boyut": 826,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "guncelle.bat",
+      "islem": "update",
+      "onceki": "onceki/guncelle.bat",
+      "sonraki": "sonraki/guncelle.bat",
+      "boyut": 2418,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "paketle.py",
+      "islem": "update",
+      "onceki": "onceki/paketle.py",
+      "sonraki": "sonraki/paketle.py",
+      "boyut": 2958,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "requirements.txt",
+      "islem": "update",
+      "onceki": "onceki/requirements.txt",
+      "sonraki": "sonraki/requirements.txt",
+      "boyut": 14,
+      "icerikSaklandi": true
+    }
+  ]
+}
