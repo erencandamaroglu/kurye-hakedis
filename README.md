@@ -10,7 +10,7 @@
 
 Kuryelerin saatlik ve kilometre başı ücretlerini, günlük çalışmasını ve yapılan ödemeleri tutan; her personel için ayrı cari (bakiye) hesabı çıkaran Windows masaüstü programı. Veriler kendi bilgisayarınızda kalır, kullanırken internet gerekmez.
 
-**[⬇ KuryeHakedis.zip dosyasını indir](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip)** (kurulum gerekmez)
+**[⬇ Programı indir (ZIP)](https://github.com/erencandamaroglu/kurye-hakedis/archive/refs/heads/main.zip)** · [nasıl kurulur](#kurulum)
 
 ### Özellikler
 
@@ -30,26 +30,17 @@ Ekran görüntülerindeki kişiler ve tutarlar örnektir.
 
 ### Kurulum
 
-64 bit Windows 10 veya 11 gerekir. İki yoldan birini seçin; ikisinde de Python kurmanız gerekmez.
+64 bit Windows 10 veya 11, yaklaşık 300 MB boş alan ve kurulum sırasında internet gerekir. Python kurmanız gerekmez.
 
-#### Hazır program (önerilen)
-
-1. [KuryeHakedis.zip](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip) dosyasını indirin, sağ tıklayıp **Tümünü ayıkla** ile bir klasöre çıkarın (ör. `Belgeler`). `Program Files` gibi korumalı bir klasör seçmeyin.
-2. Çıkan `KuryeHakedis` klasöründeki `baslat.bat` dosyasına çift tıklayın.
-3. Sağ üstteki **Güncelle** düğmesine basıp son sürüme geçin; ZIP'in içindeki program her sürümde yenilenmez.
-4. Kayıtlar aynı klasörde oluşan `veri` klasöründe tutulur. Programı taşırken `KuryeHakedis` klasörünün tamamını taşıyın.
-
-**Exe ile açmak isterseniz:** [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) dosyasını indirip aynı klasöre, `baslat.bat` dosyasının yanına koyun. Exe yalnızca programı açar, tek başına çalışmaz. İmzasız olduğu için Windows Defender indirmeyi engelleyebilir; o durumda `baslat.bat` kullanın, aynı işi yapar.
-
-Dosya internetten indirildiği için Windows ilk açılışta SmartScreen uyarısı gösterebilir. Devam etmek için **Ek bilgi → Yine de çalıştır** seçin.
-
-#### Kaynak dosyalarla
-
-Yaklaşık 300 MB boş alan ve kurulum sırasında internet gerekir.
-
-1. Bu sayfada **Code → Download ZIP** ile dosyaları indirin ve bir klasöre çıkarın. `Program Files` gibi korumalı bir klasör seçmeyin.
-2. `kurulum.bat` dosyasını bir kez çalıştırın. Python'u ve gerekli paketleri program klasörünün içine indirir.
+1. [ZIP dosyasını](https://github.com/erencandamaroglu/kurye-hakedis/archive/refs/heads/main.zip) indirin, sağ tıklayıp **Tümünü ayıkla** ile bir klasöre çıkarın (ör. `Belgeler`). `Program Files` gibi korumalı bir klasör seçmeyin.
+2. Çıkan klasördeki `kurulum.bat` dosyasını bir kez çalıştırın. Python'u ve PyQt6'yı resmî kaynaklarından bu klasörün içine indirir, bilgisayara başka bir şey kurmaz.
 3. Programı `baslat.bat` ile açın.
+
+Kayıtlar aynı klasörde oluşan `veri` klasöründe tutulur. Programı taşırken klasörün tamamını taşıyın; yeni bilgisayarda kurulum gerekmez.
+
+**Exe ile açmak isterseniz:** Kurulumdan sonra [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) dosyasını indirip `baslat.bat` dosyasının yanına koyun. Exe yalnızca programı açar, tek başına çalışmaz. İmzasız olduğu için Windows Defender indirmeyi engelleyebilir; o durumda `baslat.bat` kullanın, aynı işi yapar.
+
+Dosyalar internetten indirildiği için Windows ilk açılışta SmartScreen uyarısı gösterebilir. Devam etmek için **Ek bilgi → Yine de çalıştır** seçin.
 
 Masaüstü kısayolu için: **Ayarlar → Masaüstüne kısayol oluştur**.
 
@@ -119,7 +110,7 @@ python versiyon\versiyon.py gonder
 
 Kurye Hakediş ("courier earnings") is a Windows desktop app that tracks couriers' hourly and per-kilometre rates, daily work and payments, and keeps a running balance for each person. Your data stays on your own computer, and you can use the app offline.
 
-**[⬇ Download KuryeHakedis.zip](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip)** (no installation)
+**[⬇ Download the app (ZIP)](https://github.com/erencandamaroglu/kurye-hakedis/archive/refs/heads/main.zip)** · [how to install](#installation)
 
 The interface is in Turkish and amounts are in Turkish lira (₺). Turkish labels are given below next to their English meaning.
 
@@ -137,26 +128,17 @@ The people and amounts in the screenshots are sample data.
 
 ### Installation
 
-You need 64-bit Windows 10 or 11. Choose one of the two options below; neither requires installing Python.
+You need 64-bit Windows 10 or 11, about 300 MB of free space and an internet connection during setup. You do not need to install Python.
 
-#### Ready-to-run app (recommended)
-
-1. Download [KuryeHakedis.zip](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.zip), right-click it and choose **Extract All** to a folder such as `Documents`. Avoid protected folders such as `Program Files`.
-2. In the extracted `KuryeHakedis` folder, double-click `baslat.bat` (start).
-3. Click **Güncelle** (Update) at the top right to get the latest version. The app inside the ZIP is not refreshed for every release.
-4. Records are kept in a `veri` folder created in the same place. To move the app, move the whole `KuryeHakedis` folder.
-
-**If you prefer an exe:** Download [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) and put it in the same folder, next to `baslat.bat`. The exe only opens the app and does not work on its own. It is not signed, so Windows Defender may block the download; in that case use `baslat.bat`, which does the same thing.
-
-Because the file was downloaded from the internet, Windows SmartScreen may show a warning the first time. To continue, choose **More info → Run anyway**.
-
-#### From the source files
-
-You need about 300 MB of free space and an internet connection during setup.
-
-1. On this page, choose **Code → Download ZIP** and extract the files. Avoid protected folders such as `Program Files`.
-2. Run `kurulum.bat` (setup) once. It downloads Python and the required packages into the app folder.
+1. Download the [ZIP file](https://github.com/erencandamaroglu/kurye-hakedis/archive/refs/heads/main.zip), right-click it and choose **Extract All** to a folder such as `Documents`. Avoid protected folders such as `Program Files`.
+2. Run `kurulum.bat` (setup) once in the extracted folder. It downloads Python and PyQt6 from their official sources into this folder and installs nothing else on the computer.
 3. Open the app with `baslat.bat` (start).
+
+Records are kept in a `veri` folder created in the same place. To move the app, move the whole folder; the new computer needs no setup.
+
+**If you prefer an exe:** After setup, download [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) and put it next to `baslat.bat`. The exe only opens the app and does not work on its own. It is not signed, so Windows Defender may block the download; in that case use `baslat.bat`, which does the same thing.
+
+Because the files were downloaded from the internet, Windows SmartScreen may show a warning the first time. To continue, choose **More info → Run anyway**.
 
 To add a desktop shortcut, go to **Ayarlar** (Settings) **→ Masaüstüne kısayol oluştur**.
 

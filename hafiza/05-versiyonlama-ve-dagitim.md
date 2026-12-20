@@ -18,9 +18,9 @@ python versiyon/versiyon.py gonder
 | Dosya | Kim kullanır | Ne zaman yenilenir |
 |---|---|---|
 | `guncelleme/surum.json` + `app.zip` | Programdaki Güncelle düğmesi | Her `gonder`'de |
-| `KuryeHakedis.zip` | İlk kez indirenler | Yalnızca `python paketle.py --tam` ile |
+| `KuryeHakedis.zip` | Artık önerilmiyor | Yalnızca `python paketle.py --tam` ile |
 
-`KuryeHakedis.zip` içinde 1.1.0 sürümü durur; indiren kişi Güncelle düğmesiyle son sürüme geçer. Her sürümde yenilenmez: yeniden üretilen zip'i Defender engelleyebiliyor ve git geçmişi her seferinde 30 MB büyüyor.
+İlk kez indirenler GitHub'ın **Download ZIP** paketini (yaklaşık 300 KB, hep son sürüm) alır ve `kurulum.bat` çalıştırır. `KuryeHakedis.zip` (1.1.0) depoda duruyor ama README'den çıkarıldı: içeriği değişmediği hâlde 20.12.2026'da Defender engellemeye başladı.
 
 ## Güncelle düğmesi (`araclar/guncelleme.py`)
 
@@ -33,7 +33,7 @@ python versiyon/versiyon.py gonder
 
 ## GitHub "Download ZIP"
 
-`versiyon/v*` klasörleri `.gitattributes` → `export-ignore` ile dışarıda kalır. Kaldırılırsa eski `guncelle.bat` dosyaları sürüm kayıtlarındaki `app/` klasörünü program sanar.
+`versiyon/v*`, `KuryeHakedis.zip` ve `KuryeHakedis.exe` `.gitattributes` → `export-ignore` ile dışarıda kalır. İkisinden biri pakete girerse Defender paketin tamamını engelleyebilir. `versiyon/v*` girerse eski `guncelle.bat` dosyaları sürüm kayıtlarındaki `app/` klasörünü program sanar.
 
 ## Exe (`exe/`)
 
@@ -53,8 +53,12 @@ Kullanıcının isteğiyle 20.12.2026'da depoya ayrı dosya olarak kondu. İmzas
 | PyInstaller tek dosya | `Ulthar.A!ml` |
 | PyInstaller klasör, ZIP içinde | `Ulthar.A!ml` |
 | 21 KB'lık açıcı exe | `Wacatac.H!ml` |
-| python.org'un imzalı Python'u + `baslat.bat`, ZIP içinde (1.1.0, yayında) | temiz |
+| python.org'un imzalı Python'u + `baslat.bat`, ZIP içinde (1.1.0) | 19.12'de temiz, 20.12'de `Ulthar.A!ml` |
 | Aynı paketin yeni kodla yeniden üretilmiş ZIP'i | `Wacatac.H!ml`; açılmış klasörü temiz |
 | Yalnızca program dosyaları (`app.zip`) | temiz |
+| Download ZIP paketi, büyük zip ve exe olmadan | temiz |
+| `KuryeHakedis.exe` (GitHub'dan) | 20.12'de temiz |
+
+Bulut kararı günden güne değişebiliyor; bir kez temiz çıkması garanti değildir.
 
 `MpCmdRun` taraması yetmez; tarayıcı indirmesi ayrıca bulut denetiminden geçer. Yeni paket biçimini yayından önce tarayıcıyla indirip dene. Exe için gereken: kod imzalama sertifikası veya Microsoft'a yanlış alarm bildirimi.

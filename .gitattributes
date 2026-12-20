@@ -10,5 +10,6 @@ OKUBENI.txt -text
 *.md text eol=lf
 # Sürüm kayıtları GitHub'ın "Download ZIP" paketine girmesin
 /versiyon/v* export-ignore
-# Defender imzasız exe'yi engellerse ZIP'in tamamı engellenmesin
+# Defender bu ikisini engelleyebiliyor; GitHub'ın "Download ZIP" paketi etkilenmesin
 /KuryeHakedis.exe export-ignore
+/KuryeHakedis.zip export-ignore

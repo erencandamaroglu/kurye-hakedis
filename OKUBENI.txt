@@ -8,11 +8,6 @@ masaüstü programı.
 
 DOSYALAR
 --------
-  KuryeHakedis.zip  Programın hazır hali, kurulum gerekmez. Bir klasöre
-                çıkarıp içindeki baslat.bat ile açın. Kayıtlar aynı
-                klasördeki veri klasöründe durur.
-
-  Hazır program yerine kaynak dosyalarla çalıştırmak için:
   kurulum.bat   İlk kurulum. İnternetten Python'u ve gerekli paketleri
                 bu klasörün içine (python\) indirir. Bilgisayara bir şey
                 kurmaz. Sadece bir kez çalıştırılır.

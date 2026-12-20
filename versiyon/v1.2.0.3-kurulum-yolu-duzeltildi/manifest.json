@@ -1,0 +1,54 @@
+{
+  "id": "v1.2.0.3",
+  "klasor": "v1.2.0.3-kurulum-yolu-duzeltildi",
+  "baslik": "Kurulum yolu düzeltildi",
+  "kullaniciGorunur": false,
+  "detay": "",
+  "tarih": "2026-12-20 13:31:04",
+  "durum": "kaydedildi",
+  "gonderildi": false,
+  "aciklama": "Defender'ın engellediği KuryeHakedis.zip README'den çıkarıldı; GitHub'ın Download ZIP paketi büyük zip ve exe olmadan hazırlanıyor, kurulum kurulum.bat ile.",
+  "oncekiVersiyon": "v1.2.0.2",
+  "dosyalar": [
+    {
+      "dosya": "README.md",
+      "islem": "update",
+      "onceki": "onceki/README.md",
+      "sonraki": "sonraki/README.md",
+      "boyut": 11814,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": ".gitattributes",
+      "islem": "update",
+      "onceki": "onceki/.gitattributes",
+      "sonraki": "sonraki/.gitattributes",
+      "boyut": 460,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "OKUBENI.txt",
+      "islem": "update",
+      "onceki": "onceki/OKUBENI.txt",
+      "sonraki": "sonraki/OKUBENI.txt",
+      "boyut": 2361,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/01-proje-genel-bakis.md",
+      "islem": "update",
+      "onceki": "onceki/hafiza/01-proje-genel-bakis.md",
+      "sonraki": "sonraki/hafiza/01-proje-genel-bakis.md",
+      "boyut": 2315,
+      "icerikSaklandi": true
+    },
+    {
+      "dosya": "hafiza/05-versiyonlama-ve-dagitim.md",
+      "islem": "update",
+      "onceki": "onceki/hafiza/05-versiyonlama-ve-dagitim.md",
+      "sonraki": "sonraki/hafiza/05-versiyonlama-ve-dagitim.md",
+      "boyut": 3895,
+      "icerikSaklandi": true
+    }
+  ]
+}

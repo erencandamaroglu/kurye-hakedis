@@ -22,7 +22,7 @@ versiyon/                sürüm aracı ve kayıtları
 hafiza/                  bu klasör
 guncelleme/              Güncelle düğmesinin indirdiği dosyalar (paketle.py üretir)
 paketle.py               guncelleme/ üretir (--tam: KuryeHakedis.zip de)
-KuryeHakedis.zip         kullanıcıların indirdiği hazır program
+KuryeHakedis.zip         Python'lu hazır paket; Defender engelliyor, README'de önerilmez (bkz. 05)
 baslat.bat               programı açar
 exe/                     KuryeHakedis.exe kaynağı ve derleme betiği
 KuryeHakedis.exe         baslat.bat'ın exe hâli (isteğe bağlı)
@@ -42,4 +42,4 @@ Program klasöründeki `veri/`: `personel.db`, `yedek/`, `hata.log`. Klasör kop
 - Yalnızca TL. Bordro, SGK ve vergi hesabı yok.
 - Veritabanı şifreli değildir.
 - Yalnızca Windows (`os.startfile`, gömülü Python, `.bat`).
-- `KuryeHakedis.zip` içindeki program eski sürümdür; ilk açılışta Güncelle düğmesine basılmalıdır (neden: 05).
+- Kurulum sırasında internet gerekir (`kurulum.bat`); sonrası çevrimdışıdır.

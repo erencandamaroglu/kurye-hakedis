@@ -1,6 +1,6 @@
 {
   "tabanVersiyon": "1.0.0.0",
-  "sonVersiyon": "v1.2.0.2",
+  "sonVersiyon": "v1.2.0.3",
   "versiyonlar": [
     {
       "id": "v1.1.0.0",
@@ -45,6 +45,17 @@
       "durum": "kaydedildi",
       "gonderildi": true,
       "dosyaSayisi": 8
+    },
+    {
+      "id": "v1.2.0.3",
+      "klasor": "v1.2.0.3-kurulum-yolu-duzeltildi",
+      "baslik": "Kurulum yolu düzeltildi",
+      "kullaniciGorunur": false,
+      "detay": "",
+      "tarih": "2026-12-20 13:31:04",
+      "durum": "kaydedildi",
+      "gonderildi": true,
+      "dosyaSayisi": 5
     }
   ]
 }
