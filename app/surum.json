@@ -1,6 +1,12 @@
 {
-  "surum": "1.2.0.3",
+  "surum": "1.3.0.0",
   "gecmis": [
+    {
+      "surum": "1.3.0.0",
+      "tarih": "2026-12-20",
+      "baslik": "Tek başına çalışan exe",
+      "detay": "Program artık tek bir KuryeHakedis.exe dosyasıyla da çalışıyor; yanında başka dosya gerekmiyor."
+    },
     {
       "surum": "1.2.0.0",
       "tarih": "2026-12-20",

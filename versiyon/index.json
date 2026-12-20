@@ -1,6 +1,6 @@
 {
   "tabanVersiyon": "1.0.0.0",
-  "sonVersiyon": "v1.2.0.3",
+  "sonVersiyon": "v1.3.0.0",
   "versiyonlar": [
     {
       "id": "v1.1.0.0",
@@ -56,6 +56,17 @@
       "durum": "kaydedildi",
       "gonderildi": true,
       "dosyaSayisi": 5
+    },
+    {
+      "id": "v1.3.0.0",
+      "klasor": "v1.3.0.0-tek-basina-calisan-exe",
+      "baslik": "Tek başına çalışan exe",
+      "kullaniciGorunur": true,
+      "detay": "Program artık tek bir KuryeHakedis.exe dosyasıyla da çalışıyor; yanında başka dosya gerekmiyor.",
+      "tarih": "2026-12-20 13:37:58",
+      "durum": "kaydedildi",
+      "gonderildi": true,
+      "dosyaSayisi": 18
     }
   ]
 }

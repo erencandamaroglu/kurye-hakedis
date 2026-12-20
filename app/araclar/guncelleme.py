@@ -1,15 +1,20 @@
-"""GitHub'dan güncelleme: yeni sürümü denetler, indirir ve app klasörünü yeniler. veri klasörüne dokunmaz."""
+"""GitHub'dan güncelleme: yeni sürümü denetler, indirir ve app klasörünü yeniler. veri klasörüne dokunmaz.
+
+Tek dosyalık exe'de app klasörü ilk güncellemede oluşur; exe sonraki açılışta içindeki yerine onu çalıştırır.
+"""
 import hashlib
 import io
 import json
 import os
 import shutil
+import subprocess
+import sys
 import zipfile
 from http.client import HTTPException
 from urllib.request import Request, urlopen
 
 import surum
-from veritabani import KOK
+from veritabani import EXE_MI, KOK
 
 SAYFA = "https://github.com/erencandamaroglu/kurye-hakedis"
 ADRES = "https://raw.githubusercontent.com/erencandamaroglu/kurye-hakedis/main/guncelleme/"
@@ -77,13 +82,25 @@ def uygula():
     """Hazırlanan app klasörünü eskisinin yerine koyar; olmazsa eskisini geri getirir."""
     eski = GECICI / "eski"
     try:
-        os.replace(APP, eski)
+        eskiVar = APP.exists()
+        if eskiVar:
+            os.replace(APP, eski)
         try:
             os.replace(GECICI / "app", APP)
         except OSError:
-            os.replace(eski, APP)
+            if eskiVar:
+                os.replace(eski, APP)
             raise
     except OSError as hataNesnesi:
         raise GuncellemeHatasi("Program dosyaları değiştirilemedi; eski sürüm duruyor. Program klasörü başka bir "
                                f"pencerede açıksa kapatıp tekrar deneyin.\n\n{hataNesnesi}") from hataNesnesi
     shutil.rmtree(GECICI, ignore_errors=True)
+
+
+def yenidenBaslat():
+    """Programın yeni bir kopyasını açar; çağıran kendi penceresini kapatır."""
+    if EXE_MI:
+        # Bu değişken olmadan yeni exe, kapanmakta olan eskisinin geçici dosyalarını kullanmaya çalışır
+        subprocess.Popen([sys.executable], env=os.environ | {"PYINSTALLER_RESET_ENVIRONMENT": "1"}, close_fds=True)
+    else:
+        subprocess.Popen([sys.executable, str(APP / "main.py")], cwd=KOK)

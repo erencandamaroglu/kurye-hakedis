@@ -1,6 +1,4 @@
 """Ana pencere: sekmeler, sekmeler arası geçiş ve güncelleme düğmesi."""
-import subprocess
-import sys
 import threading
 
 from PyQt6.QtCore import QUrl, pyqtSignal
@@ -122,8 +120,10 @@ class AnaPencere(QMainWindow):
         if (db.KOK / ".git").exists():
             bilgi(self, "Güncelleme", metin + "Bu klasör bir git deposu; güncellemek için 'git pull' kullanın.")
         elif yeni["paket"] != surum.PAKET:
-            if sor(self, "Güncelleme", metin + "Bu sürüm için KuryeHakedis.zip'in tamamı yeniden indirilmeli. Programı "
-                   "kapatıp ZIP'i aynı yere çıkarın; kayıtlarınız korunur.", evet="İndirme sayfasını aç"):
+            yol = ("KuryeHakedis.exe yeniden indirilmeli. Programı kapatıp yeni exe'yi eskisinin yerine koyun"
+                   if db.EXE_MI else "programın ZIP'i yeniden indirilmeli. Programı kapatıp ZIP'i aynı yere çıkarın ve "
+                   "kurulum.bat'ı çalıştırın")
+            if sor(self, "Güncelleme", f"{metin}Bu sürüm için {yol}; kayıtlarınız korunur.", evet="İndirme sayfasını aç"):
                 QDesktopServices.openUrl(QUrl(guncelleme.SAYFA))
         elif sor(self, "Güncelleme", metin + "Şimdi güncellensin mi? Önce verileriniz yedeklenir, sonra program "
                  "yeniden açılır.", evet="Güncelle"):
@@ -139,7 +139,7 @@ class AnaPencere(QMainWindow):
             hata(self, "Güncelleme", str(hataNesnesi))
             return
         self.close()
-        subprocess.Popen([sys.executable, str(db.KOK / "app" / "main.py")], cwd=db.KOK)
+        guncelleme.yenidenBaslat()
 
     def closeEvent(self, olay):
         if not self.sayfalar[self.sekmeler.currentIndex()].ayrilabilirMi():

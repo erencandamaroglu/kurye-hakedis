@@ -1,0 +1,58 @@
+KURYE HAKEDİŞ
+=============
+
+Personelin saatlik ücretini, km ücretini (varsa), günlük çalışmasını ve
+yapılan ödemeleri tutan; her personel için ayrı cari (bakiye) hesabı çıkaran
+masaüstü programı.
+
+
+DOSYALAR
+--------
+  kurulum.bat   İlk kurulum. İnternetten Python'u ve gerekli paketleri
+                bu klasörün içine (python\) indirir. Bilgisayara bir şey
+                kurmaz. Sadece bir kez çalıştırılır.
+  baslat.bat    Programı açar.
+  guncelle.bat  Veriyi yedekler, paketleri günceller. Klasöre
+                "guncelleme.zip" konduysa içindeki app klasörüyle program
+                dosyalarını yeniler (veri klasörüne dokunmaz).
+
+  app\          Program kodları
+  python\       Gömülü Python (kurulum.bat oluşturur)
+  veri\         personel.db (SQLite veritabanı) ve veri\yedek\ yedekleri
+
+
+BAŞKA BİLGİSAYARA TAŞIMA
+------------------------
+Klasörü olduğu gibi (python ve veri klasörleri dahil) kopyalayın,
+baslat.bat ile açın. Tekrar kurulum gerekmez. İnternet gerekmez.
+Masaüstü kısayolu için: Ayarlar sekmesi -> "Masaüstüne kısayol oluştur".
+
+
+KULLANIM
+--------
+1. Personel sekmesi -> "+ Yeni personel": ad, saatlik ücret, km ücreti
+   (yoksa 0) girilir.
+2. Her gün: Günlük Giriş sekmesi -> tarih seçilir, her personelin saati,
+   km'si ve o gün ödenen tutar yazılır -> Kaydet (Ctrl+S).
+   Hakediş ve gün sonu bakiye otomatik hesaplanır.
+3. Toplu ödeme / avans / prim / kesinti: Cari sekmesi.
+4. Zam / ücret değişikliği: Personel sekmesi -> "+ Yeni ücret" ve
+   geçerlilik tarihi. Eski günler eski ücretle kalır.
+5. Programa geçerken eski bakiyesi olan personel için:
+   Cari -> "Avans / Prim / Kesinti" -> Tür: Devir.
+
+Bakiye + ise personele ödenecek tutar, - ise fazla ödeme / avanstır.
+Cari ekstresi yazdırılabilir, PDF veya Excel olarak kaydedilebilir.
+
+
+GÜNCELLEME
+----------
+Sağ üstteki "Güncelle" düğmesi GitHub'da yeni sürüm olup olmadığına bakar.
+Varsa onayınızla verileri yedekler, programı yeniler ve yeniden açar.
+
+
+YEDEKLER
+--------
+Program her gün ilk açılışta veri\yedek klasörüne otomatik yedek alır
+(son 90 gün saklanır). Ayarlar sekmesinden elle yedek alınabilir ve
+yedekten geri yüklenebilir. Hatalar veri\hata.log dosyasına yazılır.

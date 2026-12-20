@@ -10,7 +10,7 @@
 
 Kuryelerin saatlik ve kilometre başı ücretlerini, günlük çalışmasını ve yapılan ödemeleri tutan; her personel için ayrı cari (bakiye) hesabı çıkaran Windows masaüstü programı. Veriler kendi bilgisayarınızda kalır, kullanırken internet gerekmez.
 
-**[⬇ Programı indir (ZIP)](https://github.com/erencandamaroglu/kurye-hakedis/archive/refs/heads/main.zip)** · [nasıl kurulur](#kurulum)
+**[⬇ Programı indir (exe, 27 MB)](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe)** · [diğer yol: ZIP](#zip-ile-kurulum)
 
 ### Özellikler
 
@@ -20,7 +20,7 @@ Kuryelerin saatlik ve kilometre başı ücretlerini, günlük çalışmasını v
 - **Çıktı:** Cari ekstresi yazdırılır, PDF veya Excel olarak kaydedilir. Özet ve kayıt listeleri Excel'e aktarılır.
 - **Otomatik yedek:** Her gün ilk açılışta yedek alınır, son 90 otomatik yedek saklanır. Yedekten geri yükleme programın içindedir.
 - **Program içinden güncelleme:** **Güncelle** düğmesi GitHub'da yeni sürüm olup olmadığına bakar ve onayınızla kurar.
-- **Taşınabilir:** Program ve veriler aynı klasörde durur. Klasörü başka bilgisayara kopyalamak yeterlidir.
+- **Kurulumsuz:** Tek bir exe dosyasıdır, indirip açmanız yeterlidir.
 
 | Özet | Cari |
 |---|---|
@@ -30,7 +30,16 @@ Ekran görüntülerindeki kişiler ve tutarlar örnektir.
 
 ### Kurulum
 
-64 bit Windows 10 veya 11, yaklaşık 300 MB boş alan ve kurulum sırasında internet gerekir. Python kurmanız gerekmez.
+64 bit Windows 10 veya 11 gerekir.
+
+1. [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) dosyasını indirin ve istediğiniz yere koyun (ör. Masaüstü).
+2. Çift tıklayıp açın. Yanında başka dosya gerekmez, internet gerekmez.
+
+Exe imzasız olduğu için Windows ilk açılışta SmartScreen uyarısı gösterebilir. Devam etmek için **Ek bilgi → Yine de çalıştır** seçin. Windows Defender indirmeyi engellerse aşağıdaki ZIP yolunu kullanın.
+
+#### ZIP ile kurulum
+
+Aynı programdır. Program ve kayıtlar tek klasörde durur, klasörü kopyalayarak başka bilgisayara taşıyabilirsiniz. Yaklaşık 300 MB boş alan ve kurulum sırasında internet gerekir. Python kurmanız gerekmez.
 
 1. [ZIP dosyasını](https://github.com/erencandamaroglu/kurye-hakedis/archive/refs/heads/main.zip) indirin, sağ tıklayıp **Tümünü ayıkla** ile bir klasöre çıkarın (ör. `Belgeler`). `Program Files` gibi korumalı bir klasör seçmeyin.
 2. Çıkan klasördeki `kurulum.bat` dosyasını bir kez çalıştırın. Python'u ve PyQt6'yı resmî kaynaklarından bu klasörün içine indirir, bilgisayara başka bir şey kurmaz.
@@ -38,9 +47,7 @@ Ekran görüntülerindeki kişiler ve tutarlar örnektir.
 
 Kayıtlar aynı klasörde oluşan `veri` klasöründe tutulur. Programı taşırken klasörün tamamını taşıyın; yeni bilgisayarda kurulum gerekmez.
 
-**Exe ile açmak isterseniz:** Kurulumdan sonra [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) dosyasını indirip `baslat.bat` dosyasının yanına koyun. Exe yalnızca programı açar, tek başına çalışmaz. İmzasız olduğu için Windows Defender indirmeyi engelleyebilir; o durumda `baslat.bat` kullanın, aynı işi yapar.
-
-Dosyalar internetten indirildiği için Windows ilk açılışta SmartScreen uyarısı gösterebilir. Devam etmek için **Ek bilgi → Yine de çalıştır** seçin.
+ZIP ile kurduktan sonra exe'ye geçmek isterseniz exe'yi `baslat.bat` dosyasının yanına koyun; aynı kayıtları kullanır.
 
 Masaüstü kısayolu için: **Ayarlar → Masaüstüne kısayol oluştur**.
 
@@ -70,7 +77,16 @@ Düğmenin olmadığı eski bir sürümdeyseniz programı kapatın, yeni ZIP'i a
 
 ### Veriler ve gizlilik
 
-Tüm kayıtlar program klasöründeki `veri/personel.db` dosyasında (SQLite), yedekler `veri/yedek/` klasöründe durur. `veri/` klasörü `.gitignore` içindedir. Personel bilgisi içerdiği için bu klasörü herkese açık bir yerde paylaşmayın.
+Tüm kayıtlar `personel.db` dosyasında (SQLite), yedekler yanındaki `yedek` klasöründe durur:
+
+| Nasıl açıyorsunuz? | Kayıtların yeri |
+|---|---|
+| Tek başına exe | `%APPDATA%\KuryeHakedis\veri` |
+| ZIP ile kurulum (`baslat.bat` veya yanındaki exe) | Program klasöründeki `veri` |
+
+Kullandığınız yol **Ayarlar** sekmesinde yazar. Tek başına exe'de kayıtlar exe'nin içinde değildir: exe'yi taşımak veya silmek kayıtları etkilemez. Başka bilgisayara geçerken **Ayarlar → Şimdi yedekle** ile aldığınız dosyayı yeni bilgisayarda **Yedekten geri yükle** ile açın.
+
+Kayıtlar personel bilgisi içerir, herkese açık bir yerde paylaşmayın.
 
 ### Geliştiriciler için
 
@@ -90,7 +106,7 @@ python app\main.py
 | `app/sayfalar/` | Sekmeler |
 | `app/diyaloglar/` | Kayıt ekleme ve düzenleme pencereleri |
 | `app/araclar/` | Tablo, biçimlendirme, Excel ve PDF yardımcıları |
-| `exe/` | `KuryeHakedis.exe` kaynak kodu ve derleme betiği |
+| `exe/` | `KuryeHakedis.exe` başlatıcısı ve derleme betiği (`pip install pyinstaller`, `python exe/olustur.py`) |
 | `testler/` | Testler |
 | `versiyon/` | Sürüm aracı ve sürüm kayıtları ([nasıl çalışır](versiyon/OKU-NASIL-CALISIR.md)) |
 | `hafiza/` | Geliştirici notları |
@@ -110,7 +126,7 @@ python versiyon\versiyon.py gonder
 
 Kurye Hakediş ("courier earnings") is a Windows desktop app that tracks couriers' hourly and per-kilometre rates, daily work and payments, and keeps a running balance for each person. Your data stays on your own computer, and you can use the app offline.
 
-**[⬇ Download the app (ZIP)](https://github.com/erencandamaroglu/kurye-hakedis/archive/refs/heads/main.zip)** · [how to install](#installation)
+**[⬇ Download the app (exe, 27 MB)](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe)** · [alternative: ZIP](#installing-from-the-zip)
 
 The interface is in Turkish and amounts are in Turkish lira (₺). Turkish labels are given below next to their English meaning.
 
@@ -122,13 +138,22 @@ The interface is in Turkish and amounts are in Turkish lira (₺). Turkish label
 - **Output:** Print account statements or save them as PDF or Excel. Summaries and record lists export to Excel.
 - **Automatic backups:** A backup is made the first time the app opens each day, and the last 90 automatic backups are kept. You can restore one from inside the app.
 - **In-app updates:** The **Güncelle** (Update) button checks GitHub for a new version and installs it once you confirm.
-- **Portable:** The app and its data live in the same folder. Copy the folder to move to another computer.
+- **No installation:** It is a single exe file. Download it and open it.
 
 The people and amounts in the screenshots are sample data.
 
 ### Installation
 
-You need 64-bit Windows 10 or 11, about 300 MB of free space and an internet connection during setup. You do not need to install Python.
+You need 64-bit Windows 10 or 11.
+
+1. Download [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) and put it anywhere you like, such as the desktop.
+2. Double-click to open it. It needs no other files and no internet connection.
+
+The exe is not signed, so Windows SmartScreen may show a warning the first time. To continue, choose **More info → Run anyway**. If Windows Defender blocks the download, use the ZIP below.
+
+#### Installing from the ZIP
+
+This is the same app. The app and its records stay in one folder, so you can move to another computer by copying it. You need about 300 MB of free space and an internet connection during setup. You do not need to install Python.
 
 1. Download the [ZIP file](https://github.com/erencandamaroglu/kurye-hakedis/archive/refs/heads/main.zip), right-click it and choose **Extract All** to a folder such as `Documents`. Avoid protected folders such as `Program Files`.
 2. Run `kurulum.bat` (setup) once in the extracted folder. It downloads Python and PyQt6 from their official sources into this folder and installs nothing else on the computer.
@@ -136,9 +161,7 @@ You need 64-bit Windows 10 or 11, about 300 MB of free space and an internet con
 
 Records are kept in a `veri` folder created in the same place. To move the app, move the whole folder; the new computer needs no setup.
 
-**If you prefer an exe:** After setup, download [KuryeHakedis.exe](https://github.com/erencandamaroglu/kurye-hakedis/raw/main/KuryeHakedis.exe) and put it next to `baslat.bat`. The exe only opens the app and does not work on its own. It is not signed, so Windows Defender may block the download; in that case use `baslat.bat`, which does the same thing.
-
-Because the files were downloaded from the internet, Windows SmartScreen may show a warning the first time. To continue, choose **More info → Run anyway**.
+To switch to the exe after installing from the ZIP, put the exe next to `baslat.bat`. It uses the same records.
 
 To add a desktop shortcut, go to **Ayarlar** (Settings) **→ Masaüstüne kısayol oluştur**.
 
@@ -168,7 +191,16 @@ If your version is too old to have the button, close the app, extract the new ZI
 
 ### Data and privacy
 
-All records are stored in `veri/personel.db` (SQLite) inside the app folder, with backups in `veri/yedek/`. The `veri/` folder is listed in `.gitignore`. It contains staff details, so do not share it publicly.
+All records are stored in `personel.db` (SQLite), with backups in the `yedek` folder next to it:
+
+| How you open the app | Where the records are |
+|---|---|
+| The exe on its own | `%APPDATA%\KuryeHakedis\veri` |
+| ZIP installation (`baslat.bat`, or the exe next to it) | `veri` in the app folder |
+
+The **Ayarlar** (Settings) tab shows the path in use. With the exe on its own, the records are not inside the exe, so moving or deleting the exe does not affect them. To move to another computer, make a backup with **Ayarlar → Şimdi yedekle** (Back up now) and open that file on the new computer with **Yedekten geri yükle** (Restore from backup).
+
+The records contain staff details, so do not share them publicly.
 
 ### For developers
 
@@ -188,7 +220,7 @@ python app\main.py
 | `app/sayfalar/` | Tabs |
 | `app/diyaloglar/` | Dialogs for adding and editing records |
 | `app/araclar/` | Table, formatting, Excel and PDF helpers |
-| `exe/` | Source and build script for `KuryeHakedis.exe` |
+| `exe/` | Launcher and build script for `KuryeHakedis.exe` (`pip install pyinstaller`, `python exe/olustur.py`) |
 | `testler/` | Tests |
 | `versiyon/` | Version tool and version records ([guide, in Turkish](versiyon/OKU-NASIL-CALISIR.md)) |
 | `hafiza/` | Developer notes, in Turkish |

@@ -24,9 +24,12 @@ eski günler eski ücretle kalır.<br>
 <b>5. Programa geçerken</b> — Personelin önceden kalan bakiyesi varsa Cari → "Avans / Prim / Kesinti" → tür:
 <i>Devir</i> ile açılış bakiyesi girin.<br><br>
 <b>Güncelleme:</b> Sağ üstteki <b>Güncelle</b> düğmesi GitHub'da yeni sürüm olup olmadığına bakar.<br>
-<b>Taşıma:</b> Program klasörünü olduğu gibi (veri klasörü dahil) başka bilgisayara kopyalayıp
-<b>baslat.bat</b> ile açabilirsiniz; kurulum gerekmez.
-"""
+<b>Taşıma:</b> """ + (
+    """Kayıtlar exe'nin içinde değildir. Başka bilgisayara geçerken <b>Şimdi yedekle</b>'ye basın, yedek klasöründeki en
+yeni dosyayı exe ile birlikte götürün ve orada <b>Yedekten geri yükle</b> ile açın."""
+    if db.EXE_MI else
+    """Program klasörünü olduğu gibi (veri klasörü dahil) başka bilgisayara kopyalayıp <b>baslat.bat</b> ile
+açabilirsiniz; kurulum gerekmez.""")
 
 
 class AyarlarSayfasi(TemelSayfa):
@@ -120,18 +123,22 @@ class AyarlarSayfasi(TemelSayfa):
         bilgi(self, "Geri yüklendi", "Yedek geri yüklendi.")
 
     def kisayolOlustur(self):
-        pythonw = Path(sys.executable).with_name("pythonw.exe")
-        anaDosya = db.KOK / "app" / "main.py"
-        ikon = db.KOK / "app" / "ikon.ico"
+        if db.EXE_MI:
+            hedef = ikon = Path(sys.executable)
+            arguman = ""
+        else:
+            hedef = Path(sys.executable).with_name("pythonw.exe")
+            arguman = f'"{db.KOK / "app" / "main.py"}"'
+            ikon = db.KOK / "app" / "ikon.ico"
         # WScript.Shell, Türkçe olmayan Windows'ta "ş" içeren adla kaydedemez: önce düz adla kaydedilir
         komut = (
             "$ErrorActionPreference='Stop';"
             "$m=[Environment]::GetFolderPath('Desktop');"
             "$g=Join-Path $m 'KuryeHakedis.lnk';"
             "$k=(New-Object -ComObject WScript.Shell).CreateShortcut($g);"
-            f"$k.TargetPath='{pythonw}';"
-            f"$k.Arguments='\"{anaDosya}\"';"
-            f"$k.WorkingDirectory='{db.KOK}';"
+            f"$k.TargetPath='{hedef}';"
+            f"$k.Arguments='{arguman}';"
+            f"$k.WorkingDirectory='{hedef.parent if db.EXE_MI else db.KOK}';"
             + (f"$k.IconLocation='{ikon}';" if ikon.exists() else "")
             + "$k.Save();"
             "Move-Item -LiteralPath $g -Destination (Join-Path $m 'Kurye Hakediş.lnk') -Force")

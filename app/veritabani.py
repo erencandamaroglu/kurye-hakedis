@@ -1,14 +1,18 @@
 """Veritabanı katmanı (SQLite).
 
-Tüm veriler programın kendi klasöründeki veri/personel.db dosyasında durur;
-klasör başka bilgisayara kopyalanınca veriler de birlikte gider.
+Tüm veriler KOK/veri/personel.db dosyasında durur. KOK, klasörle kurulumda programın kendi klasörüdür;
+klasör başka bilgisayara kopyalanınca veriler de birlikte gider. Tek dosyalık exe'de exe/baslat.py belirler.
 """
 import datetime as dt
+import os
 import sqlite3
+import sys
 from contextlib import contextmanager
 from pathlib import Path
 
-KOK = Path(__file__).resolve().parent.parent
+EXE_MI = getattr(sys, "frozen", False)
+# exe'de __file__ kapanışta silinen geçici klasörü gösterir; kalıcı yeri başlatıcı bildirir
+KOK = Path(os.environ["KURYE_KOK"]) if EXE_MI else Path(__file__).resolve().parent.parent
 VERI_KLASORU = KOK / "veri"
 YEDEK_KLASORU = VERI_KLASORU / "yedek"
 DB_YOLU = VERI_KLASORU / "personel.db"
@@ -102,7 +106,7 @@ _topluIslem = False
 # ------------------------------------------------------------------ temel
 def baglan():
     global _baglanti
-    VERI_KLASORU.mkdir(exist_ok=True)
+    VERI_KLASORU.mkdir(parents=True, exist_ok=True)
     YEDEK_KLASORU.mkdir(exist_ok=True)
     _baglanti = sqlite3.connect(DB_YOLU)
     _baglanti.row_factory = sqlite3.Row

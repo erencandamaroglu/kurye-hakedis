@@ -12,6 +12,10 @@ DOSYALAR
                 bu klasörün içine (python\) indirir. Bilgisayara bir şey
                 kurmaz. Sadece bir kez çalıştırılır.
   baslat.bat    Programı açar.
+  KuryeHakedis.exe (GitHub'dan ayrı iner) tek başına çalışır, yukarıdaki
+                kurulum gerekmez. Bu klasöre konursa buradaki kayıtları,
+                başka yerdeyse %APPDATA%\KuryeHakedis\veri klasörünü
+                kullanır.
   guncelle.bat  Veriyi yedekler, paketleri günceller. Klasöre
                 "guncelleme.zip" konduysa içindeki app klasörüyle program
                 dosyalarını yeniler (veri klasörüne dokunmaz).

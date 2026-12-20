@@ -111,7 +111,7 @@ python versiyon/versiyon.py gonder          # paketle + commit + etiket + push
 *  Excel ve PDF: `app/araclar/aktarim.py`, `app/araclar/xlsx.py`
 *  Güncelleme: `app/araclar/guncelleme.py`, `paketle.py`
 *  **DOKUNMA:** `veri/` (gerçek personel kayıtları). Test için kullanma, kopyalama, GitHub'a gönderme.
-*  **Exe:** `python exe/olustur.py` → `KuryeHakedis.exe` (küçük açıcı, GitHub'da ayrı dosya). Gereksiz yere yeniden derleme; her derleme Defender ve Microsoft için yeni dosyadır. ZIP'lerin içine koyma, PyInstaller kullanma (bkz. hafıza 05).
+*  **Exe:** `python exe/olustur.py` → `KuryeHakedis.exe` (tek başına çalışır, PyInstaller; GitHub'da ayrı dosya). Her sürümde yeniden derleme: exe kullanıcıları yeni sürümü Güncelle düğmesiyle alır. Yalnızca `PAKET` artınca veya `exe/baslat.py` değişince derle; her derleme Defender için yeni dosyadır. ZIP'lerin içine koyma (bkz. hafıza 05).
 
 ## 8. PROJE HAFIZASI (ZORUNLU OKUMA PROTOKOLÜ)
 

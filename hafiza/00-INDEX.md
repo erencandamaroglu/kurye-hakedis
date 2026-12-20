@@ -19,4 +19,5 @@ Ana indeks. Yeni bir komut aldığında **önce buradan ilgili dosyaya yönel**,
 4. Kullanıcılarda dolu veritabanı var; sütun eklemek `ALTER TABLE` ister.
 5. Kullanıcı metni HTML'e `htmlKacis()` ile girer.
 6. Görev bitince: test → `versiyon.py kaydet`. `gonder` yalnızca kullanıcı isteyince.
-7. `KuryeHakedis.exe` imzasızdır; ZIP'lerin içine koyma, gereksiz yere yeniden derleme.
+7. `KuryeHakedis.exe` tek başına çalışır ve imzasızdır; ZIP'lerin içine koyma, gereksiz yere yeniden derleme.
+8. Kalıcı dosya yolu için hep `db.KOK` kullan; exe'de `__file__` kapanışta silinen geçici klasördür.

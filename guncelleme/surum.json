@@ -1,8 +1,14 @@
 {
-  "surum": "1.2.0.3",
+  "surum": "1.3.0.0",
   "paket": 1,
-  "yenilikler": "• Ayarlar sekmesine sürüm geçmişi eklendi. Excel çıktıları artık ek bileşen gerektirmiyor.",
+  "yenilikler": "• Program artık tek bir KuryeHakedis.exe dosyasıyla da çalışıyor; yanında başka dosya gerekmiyor.",
   "gecmis": [
+    {
+      "surum": "1.3.0.0",
+      "tarih": "2026-12-20",
+      "baslik": "Tek başına çalışan exe",
+      "detay": "Program artık tek bir KuryeHakedis.exe dosyasıyla da çalışıyor; yanında başka dosya gerekmiyor."
+    },
     {
       "surum": "1.2.0.0",
       "tarih": "2026-12-20",
@@ -10,5 +16,5 @@
       "detay": "Ayarlar sekmesine sürüm geçmişi eklendi. Excel çıktıları artık ek bileşen gerektirmiyor."
     }
   ],
-  "sha256": "2dacee4ee55d35b1f39ef559664a934450be7d3c37a9eedb6b0b2a5e83dbb283"
+  "sha256": "680dc68cd25b6ec51136f1a586140d6dd396c1fbe24ba47d254dc86acd6600d6"
 }

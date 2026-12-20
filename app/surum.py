@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-# python/ klasöründeki paketler değişirse artırılır; o zaman KuryeHakedis.zip'in tamamı indirilmelidir
+# Python paketleri değişirse artırılır; o zaman exe yeniden üretilir, kullanıcı ZIP'i veya exe'yi yeniden indirir
 PAKET = 1
 
 try:

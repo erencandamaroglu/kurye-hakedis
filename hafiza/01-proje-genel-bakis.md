@@ -24,8 +24,8 @@ guncelleme/              Güncelle düğmesinin indirdiği dosyalar (paketle.py 
 paketle.py               guncelleme/ üretir (--tam: KuryeHakedis.zip de)
 KuryeHakedis.zip         Python'lu hazır paket; Defender engelliyor, README'de önerilmez (bkz. 05)
 baslat.bat               programı açar
-exe/                     KuryeHakedis.exe kaynağı ve derleme betiği
-KuryeHakedis.exe         baslat.bat'ın exe hâli (isteğe bağlı)
+exe/                     baslat.py (exe girişi), olustur.py (derler ve sınar), KuryeHakedis.spec
+KuryeHakedis.exe         tek başına çalışan program (Python ve PyQt6 içinde)
 kurulum.bat, guncelle.bat  kaynak dosyalarla kuranlar için
 python/                  gömülü Python (GitHub'a gitmez)
 veri/                    GERÇEK KAYITLAR (GitHub'a gitmez, dokunma)
@@ -33,7 +33,13 @@ veri/                    GERÇEK KAYITLAR (GitHub'a gitmez, dokunma)
 
 ## Veri nerede?
 
-Program klasöründeki `veri/`: `personel.db`, `yedek/`, `hata.log`. Klasör kopyalanınca veriler de taşınır. Program bu yüzden `Program Files` gibi korumalı bir yere konmaz.
+`db.KOK / "veri"`: `personel.db`, `yedek/`, `hata.log`.
+
+| Açılış | `db.KOK` |
+|---|---|
+| `baslat.bat` | Program klasörü (kopyalanınca veriler de taşınır; `Program Files`'a konmaz) |
+| Exe, yanında `veri/personel.db` var | Exe'nin klasörü |
+| Exe tek başına | `%APPDATA%\KuryeHakedis` |
 
 ## Bilinen sınırlar
 
